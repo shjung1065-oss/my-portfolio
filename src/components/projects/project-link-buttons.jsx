@@ -19,7 +19,7 @@ const pressableSx = {
 /**
  * ProjectLinkButtons 컴포넌트
  *
- * Live Demo(새 창) · GitHub · View Details 버튼 묶음입니다.
+ * Live Demo(새 창) · GitHub · 기여도 표시 · View Details 버튼 묶음입니다.
  * 카드 전체 클릭 영역보다 위(z-index)에 있어 버튼을 누르면 버튼 동작만 실행됩니다.
  *
  * Props:
@@ -71,6 +71,30 @@ function ProjectLinkButtons({ project, isCompact = false, hasDetailButton = true
         >
           GitHub
         </Button>
+      )}
+
+      {project.contribution != null && (
+        <Box
+          component="span"
+          sx={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 0.5,
+            px: isCompact ? 1.25 : 1.5,
+            borderRadius: 2,
+            bgcolor: 'var(--color-bg-secondary)',
+            border: '1px dashed var(--color-border)',
+            color: 'var(--color-text-secondary)',
+            fontSize: isCompact ? '0.8rem' : '0.875rem',
+            fontWeight: 600,
+            whiteSpace: 'nowrap',
+          }}
+        >
+          기여도
+          <Box component="strong" sx={{ color: 'var(--color-secondary)', fontWeight: 800 }}>
+            {project.contribution}%
+          </Box>
+        </Box>
       )}
 
       {hasDetailButton && (
