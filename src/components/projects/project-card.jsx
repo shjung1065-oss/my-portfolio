@@ -57,6 +57,7 @@ function ProjectCard({ project, isFeatured = false }) {
         src={ project.thumbnail_url }
         alt={ `${project.title} 사이트 미리보기` }
         title={ project.title }
+        coverImageUrl={ project.cover_image_url }
         coverEmoji={ project.cover_emoji }
         isPriority={ isFeatured }
       />

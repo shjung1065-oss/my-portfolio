@@ -4,25 +4,32 @@ import Box from '@mui/material/Box';
 /**
  * ProjectThumbnail 컴포넌트
  *
- * image.thum.io 가 실시간으로 만든 사이트 스크린샷을 16:9 비율로 보여줍니다.
+ * 프로젝트 썸네일을 16:9 비율로 보여줍니다. 우선순위는 아래와 같습니다.
+ * 1. coverImageUrl: 외부 커버 사진 + 하단에 제목 표시 (로그인 화면만 찍히는 사이트 등)
+ * 2. coverEmoji: 이모지 + 제목 커버 (커버 사진을 불러오지 못했을 때도 사용)
+ * 3. src: image.thum.io 가 실시간으로 만든 사이트 스크린샷
  * 이미지를 받는 동안에는 친근한 로딩 일러스트를, 실패하면 대체 화면을 보여줍니다.
- * coverEmoji 가 있으면 캡처 이미지 대신 이모지 + 제목 커버를 보여줍니다. (로그인 화면만 찍히는 사이트 등)
  *
  * Props:
- * @param {string} src - 썸네일 이미지 URL [Required]
+ * @param {string} src - thum.io 썸네일 이미지 URL [Required]
  * @param {string} alt - 대체 텍스트 [Required]
  * @param {string} title - 커버에 표시할 프로젝트 제목 [Optional]
- * @param {string} coverEmoji - 이모지 커버 사용 시 표시할 이모지 [Optional]
+ * @param {string} coverImageUrl - 스크린샷 대신 사용할 커버 사진 URL [Optional]
+ * @param {string} coverEmoji - 커버에 표시할 이모지 [Optional]
  * @param {boolean} isPriority - 첫 화면 이미지 여부 (true 면 즉시 로드, false 면 지연 로드) [Optional, 기본값: false]
  *
  * Example usage:
  * <ProjectThumbnail src={ project.thumbnail_url } alt="홈베이킹 화면" isPriority />
- * <ProjectThumbnail src={ project.thumbnail_url } alt="제주도 여행" title="제주도 여행" coverEmoji="🍊" />
+ * <ProjectThumbnail src={ project.thumbnail_url } alt="제주도 여행" title="제주도 여행" coverImageUrl={ url } coverEmoji="🍊" />
  */
-function ProjectThumbnail({ src, alt, title, coverEmoji, isPriority = false }) {
+function ProjectThumbnail({ src, alt, title, coverImageUrl, coverEmoji, isPriority = false }) {
   const [status, setStatus] = useState('loading');
 
-  if (coverEmoji) {
+  const isCoverPhoto = Boolean(coverImageUrl);
+  const imageSrc = coverImageUrl || (coverEmoji ? null : src);
+  const isEmojiCover = coverEmoji && (!imageSrc || status === 'error');
+
+  if (isEmojiCover) {
     return (
       <Box
         className="project-thumbnail"
@@ -112,7 +119,7 @@ function ProjectThumbnail({ src, alt, title, coverEmoji, isPriority = false }) {
         <Box
           component="img"
           className="project-thumbnail__image"
-          src={ src }
+          src={ imageSrc }
           alt={ alt }
           loading={ isPriority ? 'eager' : 'lazy' }
           fetchPriority={ isPriority ? 'high' : 'auto' }
@@ -125,11 +132,38 @@ function ProjectThumbnail({ src, alt, title, coverEmoji, isPriority = false }) {
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            objectPosition: 'top center',
+            objectPosition: isCoverPhoto ? 'center' : 'top center',
             opacity: status === 'loaded' ? 1 : 0,
             transition: 'opacity 0.4s ease, transform 0.4s ease',
           }}
         />
+      )}
+
+      {isCoverPhoto && title && status === 'loaded' && (
+        <Box
+          aria-hidden="true"
+          sx={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            bottom: 0,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1,
+            px: { xs: 2, md: 2.5 },
+            pt: 6,
+            pb: { xs: 1.5, md: 2 },
+            color: '#FFFFFF',
+            fontWeight: 800,
+            fontSize: { xs: '1.15rem', md: '1.4rem' },
+            textShadow: '0 2px 8px rgba(0, 0, 0, 0.35)',
+            background: 'linear-gradient(180deg, rgba(10, 40, 80, 0) 0%, rgba(10, 40, 80, 0.65) 100%)',
+            pointerEvents: 'none',
+          }}
+        >
+          {coverEmoji && <Box component="span" sx={{ fontSize: '1.2em', lineHeight: 1 }}>{coverEmoji}</Box>}
+          {title}
+        </Box>
       )}
     </Box>
   );
