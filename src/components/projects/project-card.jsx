@@ -56,6 +56,8 @@ function ProjectCard({ project, isFeatured = false }) {
       <ProjectThumbnail
         src={ project.thumbnail_url }
         alt={ `${project.title} 사이트 미리보기` }
+        title={ project.title }
+        coverEmoji={ project.cover_emoji }
         isPriority={ isFeatured }
       />
 

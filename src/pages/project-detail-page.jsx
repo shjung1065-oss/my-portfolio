@@ -80,7 +80,13 @@ function ProjectDetailPage() {
       {backButton}
 
       <Card elevation={ 0 } sx={{ border: '1px solid var(--color-border)', borderRadius: 3, overflow: 'hidden', bgcolor: 'var(--color-bg-primary)' }}>
-        <ProjectThumbnail src={ project.thumbnail_url } alt={ `${project.title} 사이트 미리보기` } isPriority />
+        <ProjectThumbnail
+          src={ project.thumbnail_url }
+          alt={ `${project.title} 사이트 미리보기` }
+          title={ project.title }
+          coverEmoji={ project.cover_emoji }
+          isPriority
+        />
 
         <Box sx={{ p: { xs: 2.5, md: 4 }, display: 'flex', flexDirection: 'column', gap: 2.5 }}>
           <Box
