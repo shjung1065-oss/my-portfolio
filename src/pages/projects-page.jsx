@@ -8,8 +8,8 @@ import ProjectCard from '../components/projects/project-card.jsx';
 import ProjectCardSkeleton from '../components/projects/project-card-skeleton.jsx';
 import { fetchProjects } from '../utils/project-api.js';
 
-/** 상단 Featured 영역에 보여줄 프로젝트 수 (표시 순서 상위 N개) */
-const FEATURED_COUNT = 2;
+/** 목록을 불러오는 동안 보여줄 스켈레톤 카드 수 */
+const SKELETON_COUNT = 2;
 
 const sectionTitleSx = {
   m: 0,
@@ -23,7 +23,7 @@ const sectionTitleSx = {
 /**
  * ProjectsPage 컴포넌트
  *
- * 혼합형 레이아웃: 상단 Featured(데스크톱 2열 · 태블릿/모바일 1열) + 하단 전체 Grid(3열 · 2열 · 1열)
+ * Featured 레이아웃: 전체 프로젝트를 큰 카드로 표시 (데스크톱 2열 · 태블릿/모바일 1열)
  * 데이터는 Supabase projects 테이블에서 불러옵니다.
  *
  * Props: 없음
@@ -49,7 +49,6 @@ function ProjectsPage() {
 
   const isLoading = response.key !== reloadKey;
   const { projects, hasError } = response;
-  const featuredProjects = projects.slice(0, FEATURED_COUNT);
 
   return (
     <Box component="section" sx={{ width: '100%' }}>
@@ -89,47 +88,21 @@ function ProjectsPage() {
         </Box>
       )}
 
-      {(isLoading || featuredProjects.length > 0) && (
-        <Box component="section" aria-labelledby="featured-projects-title" sx={{ mb: { xs: 6, md: 8 } }}>
+      {(isLoading || projects.length > 0) && (
+        <Box component="section" aria-labelledby="featured-projects-title">
           <Box component="h2" id="featured-projects-title" sx={ sectionTitleSx }>
             ⭐ Featured
           </Box>
           <Grid container spacing={{ xs: 2.5, md: 4 }}>
             {isLoading
-              ? Array.from({ length: FEATURED_COUNT }, (_, index) => (
+              ? Array.from({ length: SKELETON_COUNT }, (_, index) => (
                 <Grid key={ index } size={{ xs: 12, lg: 6 }}>
                   <ProjectCardSkeleton isFeatured />
                 </Grid>
               ))
-              : featuredProjects.map((project) => (
-                <Grid key={ project.id } size={{ xs: 12, lg: featuredProjects.length > 1 ? 6 : 12 }}>
-                  <ProjectCard project={ project } isFeatured />
-                </Grid>
-              ))}
-          </Grid>
-        </Box>
-      )}
-
-      {(isLoading || projects.length > 0) && (
-        <Box component="section" aria-labelledby="all-projects-title">
-          <Box component="h2" id="all-projects-title" sx={ sectionTitleSx }>
-            All Projects
-            {!isLoading && (
-              <Box component="span" sx={{ ml: 1, color: 'var(--color-text-muted)', fontSize: '0.9em', fontWeight: 500 }}>
-                ({projects.length})
-              </Box>
-            )}
-          </Box>
-          <Grid container spacing={{ xs: 2, md: 3 }}>
-            {isLoading
-              ? Array.from({ length: 3 }, (_, index) => (
-                <Grid key={ index } size={{ xs: 12, sm: 6, md: 4 }}>
-                  <ProjectCardSkeleton />
-                </Grid>
-              ))
               : projects.map((project) => (
-                <Grid key={ project.id } size={{ xs: 12, sm: 6, md: 4 }}>
-                  <ProjectCard project={ project } />
+                <Grid key={ project.id } size={{ xs: 12, lg: projects.length > 1 ? 6 : 12 }}>
+                  <ProjectCard project={ project } isFeatured />
                 </Grid>
               ))}
           </Grid>
