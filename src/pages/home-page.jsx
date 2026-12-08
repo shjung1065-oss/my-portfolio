@@ -5,6 +5,7 @@ import Stack from '@mui/material/Stack';
 import HomeAboutSection from '../components/about/home-about-section.jsx';
 import HeroSection from '../components/home/hero-section.jsx';
 import ContactSection from '../components/contact/contact-section.jsx';
+import HomeProjectsSection from '../components/projects/home-projects-section.jsx';
 import SkillTreeSection from '../components/skills/skill-tree-section.jsx';
 import SectionCard from '../components/ui/section-card.jsx';
 
@@ -25,7 +26,6 @@ const HOME_SECTIONS = [
   {
     id: 'projects',
     title: 'Projects',
-    description: '여기는 Projects 섹션입니다. 대표작 썸네일 3-4개와 \'더 보기\' 버튼이 들어갈 예정입니다.',
   },
 ];
 
@@ -58,6 +58,9 @@ function HomePage() {
         }
         if (section.id === 'skills') {
           return <SkillTreeSection key={ section.id } label={ toSectionLabel(index) } />;
+        }
+        if (section.id === 'projects') {
+          return <HomeProjectsSection key={ section.id } label={ toSectionLabel(index) } />;
         }
         if (section.id === 'about') {
           return <HomeAboutSection key={ section.id } label={ toSectionLabel(index) } />;
