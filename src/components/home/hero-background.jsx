@@ -21,18 +21,34 @@ const shapeBase = (delay) => ({
  * Hero 뒤에 깔리는 장식용 배경입니다. (스크린리더에서 숨김)
  * - 남색 → 짙은 청록 그라데이션
  * - 회로 기판 같은 격자 패턴 (가장자리로 갈수록 흐려짐)
- * - 테마 초록색(primary) 빛 번짐과 CSS 기하학 도형(원, 링, 마름모, 점)
+ * - 테마 초록색(primary) 빛 번짐과 CSS 기하학 도형(원, 링, 마름모)
+ * (오른쪽 아래 초록 점은 누를 수 있는 버튼이라 HeroColorToggle 로 분리)
  *
- * Props: 없음
+ * - isGreen 이면 밝은 초록(에메랄드 → 연두) 배경 층이 서서히 덮입니다.
+ *
+ * Props:
+ * @param {boolean} isGreen - 밝은 초록 모드 여부 [Optional, 기본값: false]
  *
  * Example usage:
- * <HeroBackground />
+ * <HeroBackground isGreen={ isGreenMode } />
  */
-function HeroBackground() {
+function HeroBackground({ isGreen = false }) {
   return (
     <Box aria-hidden="true" sx={{ position: 'absolute', inset: 0, overflow: 'hidden', zIndex: 0 }}>
       {/* 그라데이션 */}
       <Box sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, #1F2A44 0%, #18223A 55%, #12352E 100%)' }} />
+
+      {/* 밝은 초록 모드 배경 */}
+      <Box
+        sx={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(135deg, #12804F 0%, #1C9459 55%, #46A836 100%)',
+          opacity: isGreen ? 1 : 0,
+          transition: 'opacity 0.6s ease',
+          '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+        }}
+      />
 
       {/* 회로 격자 패턴 */}
       <Box
@@ -87,19 +103,6 @@ function HeroBackground() {
           height: { xs: 20, md: 28 },
           border: '2px solid rgba(255, 255, 255, 0.25)',
           rotate: '45deg', // transform 은 등장 애니메이션이 쓰므로 별도 rotate 속성 사용
-        }}
-      />
-
-      {/* 작은 점 */}
-      <Box
-        sx={{
-          ...shapeBase(0.7),
-          bottom: { xs: '22%', md: '18%' },
-          right: { xs: '10%', md: '6%' },
-          width: 10,
-          height: 10,
-          borderRadius: '50%',
-          bgcolor: 'rgba(112, 181, 31, 0.8)',
         }}
       />
     </Box>
