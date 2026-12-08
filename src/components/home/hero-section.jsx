@@ -18,7 +18,7 @@ const TEXT_MAIN = '#FFFFFF';
 const TEXT_SUB = 'rgba(255, 255, 255, 0.78)';
 const ACCENT = 'var(--color-primary-light)';
 
-const HEADLINE_FIRST = '성도의 불편을 듣고,';
+const HEADLINE_FIRST = '당신의 불편을 듣고,';
 const HEADLINE_TYPED = '화면으로 답합니다';
 const TYPING_START_MS = 800;
 const TYPING_SPEED_MS = 90;
@@ -45,7 +45,7 @@ const fadeUpStyle = (delay) => ({
  *
  * 홈 첫 화면입니다.
  * - 배경: 남색 그라데이션 + 회로 격자 패턴 + CSS 도형 (HeroBackground)
- * - 왼쪽: 소개 배지, 헤드라인(둘째 줄 타이핑 효과), 서브 문장, 말풍선 about me 버튼, 프로젝트 보기 버튼
+ * - 왼쪽: 소개 배지, 인사, 헤드라인(둘째 줄 타이핑 효과), 주요·보조 CTA, 소셜 링크
  * - 오른쪽: 코드 에디터 모양 자기소개 카드 (모바일에서는 숨김)
  * - 아래: 스크롤 유도 아이콘 (About Me 섹션으로 이동)
  *
@@ -63,7 +63,6 @@ function HeroSection({ id = 'hero' }) {
     isDisabled: isReducedMotion,
   });
 
-  const subDelay = 0.9;
   /** CTA 는 타이핑이 끝나기 전(약 1초)에 등장시켜 첫 3초 안에 행동을 유도 */
   const actionDelay = 1.1;
 
@@ -164,21 +163,6 @@ function HeroSection({ id = 'hero' }) {
                     }}
                   />
                 </Box>
-              </Typography>
-
-              {/* 서브 문장 */}
-              <Typography
-                sx={{
-                  maxWidth: 480,
-                  color: TEXT_SUB,
-                  fontSize: { xs: '1rem', md: '1.1rem' },
-                  lineHeight: 1.6,
-                  wordBreak: 'keep-all',
-                  ...fadeUpStyle(subDelay),
-                }}
-              >
-                어린이부터 어르신까지 누구나 쉽게 쓰는 화면을 React로 만듭니다.
-                의견을 직접 듣고 빠르게 반영하는 것이 제 방식입니다.
               </Typography>
 
               {/* 행동 유도: 주요·보조 CTA */}
