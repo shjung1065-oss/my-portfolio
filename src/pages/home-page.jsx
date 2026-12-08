@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import Stack from '@mui/material/Stack';
 
 import HomeAboutSection from '../components/about/home-about-section.jsx';
+import HeroSection from '../components/home/hero-section.jsx';
 import ContactSection from '../components/contact/contact-section.jsx';
 import SectionCard from '../components/ui/section-card.jsx';
 
@@ -53,18 +54,23 @@ function HomePage() {
 
   return (
     <Stack spacing={{ xs: 2, md: 3 }}>
-      {HOME_SECTIONS.map((section, index) => (section.id === 'about' ? (
-        <HomeAboutSection key={ section.id } label={ toSectionLabel(index) } />
-      ) : (
-        <SectionCard
-          key={ section.id }
-          id={ section.id }
-          label={ toSectionLabel(index) }
-          title={ section.title }
-          description={ section.description }
-          isHero={ section.isHero }
-        />
-      )))}
+      {HOME_SECTIONS.map((section, index) => {
+        if (section.isHero) {
+          return <HeroSection key={ section.id } id={ section.id } />;
+        }
+        if (section.id === 'about') {
+          return <HomeAboutSection key={ section.id } label={ toSectionLabel(index) } />;
+        }
+        return (
+          <SectionCard
+            key={ section.id }
+            id={ section.id }
+            label={ toSectionLabel(index) }
+            title={ section.title }
+            description={ section.description }
+          />
+        );
+      })}
       <ContactSection label={ toSectionLabel(HOME_SECTIONS.length) } />
     </Stack>
   );
