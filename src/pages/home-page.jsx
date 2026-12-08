@@ -11,13 +11,11 @@ const HOME_SECTIONS = [
   {
     id: 'hero',
     title: 'Hero',
-    description: '여기는 Hero 섹션입니다. 메인 비주얼, 이름, 간단 소개가 들어갈 예정입니다.',
     isHero: true,
   },
   {
     id: 'about',
     title: 'About Me',
-    description: '여기는 About Me 섹션입니다. 간단한 자기소개와 \'더 알아보기\' 버튼이 들어갈 예정입니다.',
   },
   {
     id: 'skills',

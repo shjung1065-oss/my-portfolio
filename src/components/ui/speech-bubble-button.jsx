@@ -1,7 +1,8 @@
 import Box from '@mui/material/Box';
 import { keyframes } from '@mui/material/styles';
 
-const BUBBLE_GOLD = '#F5B841';
+/** 테마 primary(초록) 색을 따르고, 글자는 남색으로 고정해 대비를 확보합니다. */
+const BUBBLE_COLOR = 'var(--color-primary)';
 const BUBBLE_TEXT = '#1F2A44';
 
 const popIn = keyframes`
@@ -49,7 +50,7 @@ function SpeechBubbleButton({ label, targetId, delay = 0 }) {
         px: { xs: 3, md: 3.5 },
         py: { xs: 1.25, md: 1.5 },
         borderRadius: '24px',
-        bgcolor: BUBBLE_GOLD,
+        bgcolor: BUBBLE_COLOR,
         color: BUBBLE_TEXT,
         fontWeight: 700,
         fontSize: { xs: '1rem', md: '1.125rem' },
@@ -64,7 +65,7 @@ function SpeechBubbleButton({ label, targetId, delay = 0 }) {
           bottom: -10,
           borderStyle: 'solid',
           borderWidth: '10px 8px 0 8px',
-          borderColor: `${BUBBLE_GOLD} transparent transparent transparent`,
+          borderColor: `${BUBBLE_COLOR} transparent transparent transparent`,
         },
         '&:hover': { filter: 'brightness(1.05)', boxShadow: '0 6px 16px rgba(0, 0, 0, 0.25)' },
         '&:focus-visible': { outline: '3px solid #FFFFFF', outlineOffset: 3 },
