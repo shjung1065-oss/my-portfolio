@@ -1,18 +1,16 @@
-import { Link as RouterLink } from 'react-router-dom';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Grid';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { keyframes } from '@mui/material/styles';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 
 import HeroBackground from './hero-background.jsx';
 import HeroCodeCard from './hero-code-card.jsx';
+import HeroCtaGroup from './hero-cta-group.jsx';
+import HeroSocialLinks from './hero-social-links.jsx';
 import ScrollIndicator from './scroll-indicator.jsx';
-import SpeechBubbleButton from '../ui/speech-bubble-button.jsx';
 import useTypingText from '../../hooks/use-typing-text.js';
 
 const HEADLINE_FONT = '"Black Han Sans", "Pretendard", "Malgun Gothic", sans-serif';
@@ -65,10 +63,9 @@ function HeroSection({ id = 'hero' }) {
     isDisabled: isReducedMotion,
   });
 
-  /** 타이핑이 끝난 뒤 서브 문장 → 버튼 순서로 등장 */
-  const typingEnd = (TYPING_START_MS + HEADLINE_TYPED.length * TYPING_SPEED_MS) / 1000;
-  const subDelay = typingEnd + 0.1;
-  const actionDelay = subDelay + 0.3;
+  const subDelay = 0.9;
+  /** CTA 는 타이핑이 끝나기 전(약 1초)에 등장시켜 첫 3초 안에 행동을 유도 */
+  const actionDelay = 1.1;
 
   return (
     <Box
@@ -184,38 +181,13 @@ function HeroSection({ id = 'hero' }) {
                 의견을 직접 듣고 빠르게 반영하는 것이 제 방식입니다.
               </Typography>
 
-              {/* 버튼 */}
-              <Stack
-                direction={{ xs: 'column', sm: 'row' }}
-                spacing={ 2 }
-                sx={{ alignItems: 'center', pt: 1, ...fadeUpStyle(actionDelay) }}
-              >
-                <SpeechBubbleButton label="about me" targetId="about" delay={ actionDelay + 0.2 } />
-                <Button
-                  component={ RouterLink }
-                  to="/projects"
-                  variant="outlined"
-                  endIcon={ <ArrowForwardIcon /> }
-                  sx={{
-                    px: 2.5,
-                    py: 1.1,
-                    borderRadius: '24px',
-                    fontWeight: 700,
-                    color: TEXT_MAIN,
-                    borderColor: 'rgba(255, 255, 255, 0.4)',
-                    transition: 'transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease',
-                    '& .MuiButton-endIcon': { transition: 'transform 0.2s ease' },
-                    '&:hover': {
-                      transform: 'translateY(-2px)',
-                      borderColor: ACCENT,
-                      bgcolor: 'rgba(163, 209, 106, 0.1)',
-                    },
-                    '&:hover .MuiButton-endIcon': { transform: 'translateX(4px)' },
-                  }}
-                >
-                  프로젝트 보기
-                </Button>
-              </Stack>
+              {/* 행동 유도: 주요·보조 CTA */}
+              <Box sx={{ pt: 1, width: { xs: '100%', sm: 'auto' }, display: 'flex', justifyContent: { xs: 'center', md: 'flex-start' } }}>
+                <HeroCtaGroup delay={ actionDelay } />
+              </Box>
+
+              {/* 소셜 링크 */}
+              <HeroSocialLinks delay={ actionDelay + 0.4 } />
             </Stack>
           </Grid>
 
@@ -226,7 +198,7 @@ function HeroSection({ id = 'hero' }) {
       </Container>
 
       <Box sx={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'center', pb: { xs: 2.5, md: 3 } }}>
-        <ScrollIndicator targetId="about" label="About Me 섹션으로 이동" />
+        <ScrollIndicator targetId="about" text="더 알아보기" label="About Me 섹션으로 이동" />
       </Box>
     </Box>
   );

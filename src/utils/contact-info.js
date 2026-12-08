@@ -6,4 +6,5 @@
  */
 export const SNS_LINKS = [
   { id: 'github', label: 'GitHub', url: 'https://github.com/shjung1065-oss' },
+  { id: 'linkedin', label: 'LinkedIn', url: '' }, // TODO: LinkedIn 프로필 주소를 넣으면 헤더 · Hero · 푸터에 아이콘이 나타납니다.
 ];
