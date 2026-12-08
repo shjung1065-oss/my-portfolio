@@ -8,7 +8,7 @@ import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 
-import ProjectCard from './project-card.jsx';
+import ProjectFlipCard from './project-flip-card.jsx';
 import ProjectCardSkeleton from './project-card-skeleton.jsx';
 import useProjects from '../../hooks/use-projects.js';
 
@@ -22,7 +22,7 @@ const SKELETON_COUNT = 2;
  * 홈 페이지의 Projects 섹션입니다.
  * Supabase 에서 불러온 프로젝트 중 앞에서부터 최대 4개를 썸네일 카드로 보여주고,
  * 전체 Projects 페이지로 이동하는 '더 보기' 버튼을 둡니다.
- * 카드는 Projects 페이지와 같은 ProjectCard 를 사용합니다. (누르면 상세 페이지로 이동)
+ * 카드는 마우스를 올리면 180도 회전해 뒷면(기술 스택 · 링크)을 보여주는 ProjectFlipCard 입니다.
  *
  * Props:
  * @param {string} label - 상단 배지 텍스트 (예: 'SECTION 04') [Required]
@@ -87,7 +87,7 @@ function HomeProjectsSection({ label }) {
           Projects
         </Typography>
         <Typography sx={{ mb: 3, color: 'var(--color-text-secondary)', fontSize: { xs: '0.95rem', md: '1rem' }, lineHeight: 1.6 }}>
-          직접 기획하고 개발해 배포까지 완료한 대표 작업물이에요. 카드를 누르면 자세한 내용을 볼 수 있어요.
+          직접 기획하고 개발해 배포까지 완료한 대표 작업물이에요. 카드에 마우스를 올리면 뒤집혀서 자세한 내용이 보여요.
         </Typography>
 
         {hasError && (
@@ -116,7 +116,7 @@ function HomeProjectsSection({ label }) {
               ))
               : homeProjects.map((project) => (
                 <Grid key={ project.id } size={{ xs: 12, sm: 6 }}>
-                  <ProjectCard project={ project } />
+                  <ProjectFlipCard project={ project } />
                 </Grid>
               ))}
           </Grid>
