@@ -5,6 +5,7 @@ import Stack from '@mui/material/Stack';
 import HomeAboutSection from '../components/about/home-about-section.jsx';
 import HeroSection from '../components/home/hero-section.jsx';
 import ContactSection from '../components/contact/contact-section.jsx';
+import SkillTreeSection from '../components/skills/skill-tree-section.jsx';
 import SectionCard from '../components/ui/section-card.jsx';
 
 const HOME_SECTIONS = [
@@ -20,7 +21,6 @@ const HOME_SECTIONS = [
   {
     id: 'skills',
     title: 'Skill Tree',
-    description: '여기는 Skill Tree 섹션입니다. 기술 스택을 트리나 프로그레스바로 시각화할 예정입니다.',
   },
   {
     id: 'projects',
@@ -55,6 +55,9 @@ function HomePage() {
       {HOME_SECTIONS.map((section, index) => {
         if (section.isHero) {
           return <HeroSection key={ section.id } id={ section.id } />;
+        }
+        if (section.id === 'skills') {
+          return <SkillTreeSection key={ section.id } label={ toSectionLabel(index) } />;
         }
         if (section.id === 'about') {
           return <HomeAboutSection key={ section.id } label={ toSectionLabel(index) } />;

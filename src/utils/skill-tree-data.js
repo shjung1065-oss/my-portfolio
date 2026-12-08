@@ -1,0 +1,85 @@
+/**
+ * Skill Tree 데이터
+ *
+ * - 숙련도는 % 대신 3단계로 표시합니다. (초보 단계에서 % 는 기준이 모호하기 때문)
+ * - projectCount: 전체 프로젝트(TOTAL_PROJECTS) 중 이 기술을 사용한 프로젝트 수
+ * - TODO: level · projectCount · canDo 는 기획서 초안 값입니다. 실제 경험에 맞게 확인해 주세요.
+ */
+
+export const TOTAL_PROJECTS = 2;
+
+export const SKILL_LEVELS = {
+  1: '배우는 중',
+  2: '써 봤어요',
+  3: '프로젝트에 적용했어요',
+};
+
+export const MAX_LEVEL = 3;
+
+export const SKILLS = {
+  html: {
+    id: 'html',
+    name: 'HTML',
+    category: '기초',
+    level: 3,
+    projectCount: 2,
+    canDo: [
+      '의미에 맞는 태그(header, nav, section)로 구조 잡기',
+      '스크린리더도 읽을 수 있는 접근성 있는 마크업',
+    ],
+  },
+  css: {
+    id: 'css',
+    name: 'CSS',
+    category: '기초',
+    level: 3,
+    projectCount: 2,
+    canDo: [
+      'Flex · Grid로 반응형 카드 레이아웃 만들기',
+      'transition · keyframes로 부드러운 애니메이션 넣기',
+    ],
+  },
+  javascript: {
+    id: 'javascript',
+    name: 'JavaScript',
+    category: '언어',
+    level: 2,
+    projectCount: 2,
+    canDo: [
+      'DOM 조작과 클릭 · 스크롤 이벤트 처리',
+      '폼 입력값 검증과 간단한 인터랙션 구현',
+    ],
+  },
+  react: {
+    id: 'react',
+    name: 'React',
+    category: '프레임워크',
+    level: 2,
+    projectCount: 1,
+    canDo: [
+      '컴포넌트로 화면을 나누고 props로 데이터 전달',
+      'useState로 상태 관리, MUI로 반응형 UI 구성',
+    ],
+  },
+  nodejs: {
+    id: 'nodejs',
+    name: 'Node.js',
+    category: '서버',
+    level: 1,
+    projectCount: 0,
+    canDo: [
+      'npm으로 패키지 설치와 개발 서버 실행',
+      '간단한 서버와 API 만들기를 공부하는 중',
+    ],
+  },
+};
+
+/**
+ * 트리 모양 (위 → 아래 학습 순서)
+ * HTML · CSS → JavaScript → React · Node.js
+ */
+export const TREE_ROWS = [
+  ['html', 'css'],
+  ['javascript'],
+  ['react', 'nodejs'],
+];
