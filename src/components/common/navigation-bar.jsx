@@ -10,10 +10,14 @@ const NAV_ITEMS = [
   { label: 'Projects', to: '/projects' },
 ];
 
+/** Hero 섹션과 같은 남색. 라이트/다크 모드와 상관없이 고정합니다. */
+const NAV_NAVY = '#1F2A44';
+
 /**
  * NavigationBar 컴포넌트
  *
- * 상단 고정 내비게이션 바입니다. 배경은 Accent(짙은 남색), 활성 탭은 Primary(연두) 밑줄로 표시합니다.
+ * 상단 고정 내비게이션 바입니다. 배경은 Hero 와 같은 남색, 활성 탭은 Primary(연두) 밑줄로 표시합니다.
+ * 로고 자리에는 이름과 직무(소통하는 프론트엔드 개발자)를 보여 사이트 주제를 바로 전달합니다.
  *
  * Props: 없음
  *
@@ -29,7 +33,7 @@ function NavigationBar() {
         top: 0,
         zIndex: 10,
         width: '100%',
-        bgcolor: 'var(--color-accent)',
+        bgcolor: NAV_NAVY,
         boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
       }}
     >
@@ -47,17 +51,26 @@ function NavigationBar() {
         <Box
           component={ NavLink }
           to="/"
+          aria-label="정세희, 소통하는 프론트엔드 개발자 - 홈으로"
           sx={{
+            display: 'flex',
+            flexDirection: { xs: 'column', sm: 'row' },
+            alignItems: { xs: 'flex-start', sm: 'baseline' },
+            gap: { xs: 0, sm: 1 },
             color: '#FFFFFF',
-            fontWeight: 700,
-            fontSize: { xs: '1.1rem', md: '1.25rem' },
             textDecoration: 'none',
             whiteSpace: 'nowrap',
+            lineHeight: 1.2,
           }}
         >
-          My
-          <Box component="span" sx={{ color: 'var(--color-primary-light)' }}>
-            Portfolio
+          <Box component="span" sx={{ fontWeight: 800, fontSize: { xs: '1.1rem', md: '1.25rem' } }}>
+            정세희
+          </Box>
+          <Box
+            component="span"
+            sx={{ color: 'var(--color-primary-light)', fontWeight: 600, fontSize: { xs: '0.7rem', sm: '0.8rem', md: '0.875rem' } }}
+          >
+            소통하는 프론트엔드 개발자
           </Box>
         </Box>
 

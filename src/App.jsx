@@ -13,6 +13,8 @@ function App() {
   /** Projects 페이지는 카드 그리드(640px · 380px × 3열)를 위해 넓은 컨테이너 사용 */
   const { pathname } = useLocation();
   const isWidePage = pathname.startsWith('/projects');
+  /** 홈은 Hero 가 메뉴 바로 아래 붙어 보이도록 위쪽 여백을 줄임 */
+  const isHomePage = pathname === '/';
 
   return (
     <Box sx={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -29,7 +31,7 @@ function App() {
           py: { xs: 2, md: 4 },
         }}
       >
-        <Container maxWidth={ isWidePage ? 'lg' : 'md' } sx={{ py: 4, px: { xs: 2, md: 3 } }}>
+        <Container maxWidth={ isWidePage ? 'lg' : 'md' } sx={{ pt: isHomePage ? 0 : 4, pb: 4, px: { xs: 2, md: 3 } }}>
           <Routes>
             <Route path="/" element={ <HomePage /> } />
             <Route path="/about" element={ <AboutPage /> } />

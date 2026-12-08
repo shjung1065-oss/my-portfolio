@@ -20,7 +20,7 @@ const TEXT_MAIN = '#FFFFFF';
 const TEXT_SUB = 'rgba(255, 255, 255, 0.78)';
 const ACCENT = 'var(--color-primary-light)';
 
-const HEADLINE_FIRST = '불편을 듣고,';
+const HEADLINE_FIRST = '성도의 불편을 듣고,';
 const HEADLINE_TYPED = '화면으로 답합니다';
 const TYPING_START_MS = 800;
 const TYPING_SPEED_MS = 90;
@@ -137,7 +137,7 @@ function HeroSection({ id = 'hero' }) {
                   m: 0,
                   fontFamily: HEADLINE_FONT,
                   fontWeight: 400,
-                  fontSize: { xs: '2.4rem', sm: '3rem', md: '3.1rem' },
+                  fontSize: { xs: '2rem', sm: '2.6rem', md: '2.8rem' },
                   lineHeight: 1.2,
                   letterSpacing: '0.01em',
                   wordBreak: 'keep-all',
@@ -180,8 +180,8 @@ function HeroSection({ id = 'hero' }) {
                   ...fadeUpStyle(subDelay),
                 }}
               >
-                성장과 잠재력을 발견하기 위해 개발을 시작했습니다.
-                먼저 듣고, 직관적이고 단순하며 매력적인 화면으로 답합니다.
+                어린이부터 어르신까지 누구나 쉽게 쓰는 화면을 React로 만듭니다.
+                의견을 직접 듣고 빠르게 반영하는 것이 제 방식입니다.
               </Typography>
 
               {/* 버튼 */}

@@ -68,8 +68,8 @@ function HeroBackground() {
       <Box
         sx={{
           ...shapeBase(0.3),
-          bottom: { xs: -60, md: -80 },
-          left: { xs: -60, md: -40 },
+          bottom: { xs: -120, md: -140 },
+          left: { xs: -100, md: -110 },
           width: { xs: 160, md: 220 },
           height: { xs: 160, md: 220 },
           borderRadius: '50%',
@@ -81,12 +81,12 @@ function HeroBackground() {
       <Box
         sx={{
           ...shapeBase(0.5),
-          top: { xs: 28, md: 40 },
-          left: { xs: '78%', md: '46%' },
+          top: { xs: 24, md: 32 },
+          right: { xs: 28, md: '6%' },
           width: { xs: 20, md: 28 },
           height: { xs: 20, md: 28 },
           border: '2px solid rgba(255, 255, 255, 0.25)',
-          transform: 'rotate(45deg)',
+          rotate: '45deg', // transform 은 등장 애니메이션이 쓰므로 별도 rotate 속성 사용
         }}
       />
 
