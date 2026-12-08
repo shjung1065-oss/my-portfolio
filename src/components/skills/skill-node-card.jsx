@@ -5,6 +5,7 @@ import DnsOutlinedIcon from '@mui/icons-material/DnsOutlined';
 import HtmlIcon from '@mui/icons-material/Html';
 import HubOutlinedIcon from '@mui/icons-material/HubOutlined';
 import JavascriptIcon from '@mui/icons-material/Javascript';
+import StorageOutlinedIcon from '@mui/icons-material/StorageOutlined';
 
 import SkillLevelBar from './skill-level-bar.jsx';
 
@@ -14,6 +15,7 @@ const SKILL_ICONS = {
   javascript: JavascriptIcon,
   react: HubOutlinedIcon,
   nodejs: DnsOutlinedIcon,
+  supabase: StorageOutlinedIcon,
 };
 
 /**

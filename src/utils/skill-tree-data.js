@@ -3,7 +3,8 @@
  *
  * - 숙련도는 % 대신 3단계로 표시합니다. (초보 단계에서 % 는 기준이 모호하기 때문)
  * - projectCount: 전체 프로젝트(TOTAL_PROJECTS) 중 이 기술을 사용한 프로젝트 수
- * - TODO: level · projectCount · canDo 는 기획서 초안 값입니다. 실제 경험에 맞게 확인해 주세요.
+ * - React · Supabase 의 projectCount 는 Supabase projects 테이블의 tech_stack 기준입니다. (홈베이킹 · 제주도 여행)
+ * - TODO: HTML · CSS · JavaScript · Node.js 의 level · canDo 는 기획서 초안 값입니다. 실제 경험에 맞게 확인해 주세요.
  */
 
 export const TOTAL_PROJECTS = 2;
@@ -54,8 +55,8 @@ export const SKILLS = {
     id: 'react',
     name: 'React',
     category: '프레임워크',
-    level: 2,
-    projectCount: 1,
+    level: 3,
+    projectCount: 2,
     canDo: [
       '컴포넌트로 화면을 나누고 props로 데이터 전달',
       'useState로 상태 관리, MUI로 반응형 UI 구성',
@@ -72,14 +73,26 @@ export const SKILLS = {
       '간단한 서버와 API 만들기를 공부하는 중',
     ],
   },
+  supabase: {
+    id: 'supabase',
+    name: 'Supabase',
+    category: '데이터베이스',
+    level: 3,
+    projectCount: 2,
+    canDo: [
+      'Supabase(PostgreSQL)에 데이터를 저장하고 조회하는 웹앱 만들기',
+      'React 화면과 데이터베이스를 연결해 목록 · 상세 보여주기',
+    ],
+  },
 };
 
 /**
  * 트리 모양 (위 → 아래 학습 순서)
- * HTML · CSS → JavaScript → React · Node.js
+ * HTML · CSS → JavaScript → React · Node.js → Supabase
  */
 export const TREE_ROWS = [
   ['html', 'css'],
   ['javascript'],
   ['react', 'nodejs'],
+  ['supabase'],
 ];

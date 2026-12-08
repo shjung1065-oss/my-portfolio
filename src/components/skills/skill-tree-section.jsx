@@ -16,7 +16,7 @@ const DETAIL_PANEL_ID = 'skill-detail-panel';
  * SkillTreeSection 컴포넌트
  *
  * 홈 페이지의 Skill Tree 섹션입니다.
- * - 왼쪽(모바일: 위): 학습 순서대로 이어진 기술 트리 (HTML · CSS → JavaScript → React · Node.js)
+ * - 왼쪽(모바일: 위): 학습 순서대로 이어진 기술 트리 (HTML · CSS → JavaScript → React · Node.js → Supabase)
  * - 오른쪽(모바일: 아래): 선택한 기술의 상세 패널
  * 바깥 카드 모양은 홈의 다른 섹션(SectionCard)과 같게 맞췄습니다.
  *
