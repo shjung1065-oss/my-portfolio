@@ -3,7 +3,7 @@ import Box from '@mui/material/Box';
 /**
  * TechStackBadges 컴포넌트
  *
- * 기술 스택을 뱃지 형태로 나열합니다.
+ * 기술 스택을 뱃지 형태로 나열합니다. 마우스를 올리면 살짝 떠오르며 연두색으로 빛납니다.
  *
  * Props:
  * @param {string[]} items - 기술 스택 이름 목록 [Required]
@@ -36,6 +36,15 @@ function TechStackBadges({ items, isCompact = false }) {
             fontWeight: 600,
             lineHeight: 1.6,
             whiteSpace: 'nowrap',
+            transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease',
+            '@media (hover: hover)': {
+              '&:hover': {
+                transform: 'translateY(-2px)',
+                borderColor: 'var(--color-primary)',
+                color: 'var(--color-text-primary)',
+                boxShadow: '0 0 12px rgba(112, 181, 31, 0.45)',
+              },
+            },
           }}
         >
           {item}

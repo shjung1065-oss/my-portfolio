@@ -8,6 +8,24 @@ import JavascriptIcon from '@mui/icons-material/Javascript';
 import StorageOutlinedIcon from '@mui/icons-material/StorageOutlined';
 
 import SkillLevelBar from './skill-level-bar.jsx';
+import SkillLogoBadge from './skill-logo-badge.jsx';
+import useTouchHover from '../../hooks/use-touch-hover.js';
+import { interactiveSx, REDUCED_MOTION_MEDIA } from '../../utils/hover-effects.js';
+import { SKILL_LEVELS } from '../../utils/skill-tree-data.js';
+
+/** 카드 hover · focus · touch 시: 카드가 떠오르고 로고가 한 바퀴 돌며 빛남 */
+const nodeHoverSx = interactiveSx({
+  '': {
+    transform: 'translateY(-4px)',
+    borderColor: 'var(--color-primary)',
+    boxShadow: '0 10px 22px rgba(0, 0, 0, 0.12)',
+  },
+  ' .skill-logo__icon': {
+    transform: 'rotate(360deg) scale(1.12)',
+    bgcolor: 'var(--color-primary)',
+    boxShadow: '0 0 0 4px rgba(112, 181, 31, 0.18), 0 0 18px 2px rgba(112, 181, 31, 0.55)',
+  },
+}, '&.Mui-focusVisible');
 
 const SKILL_ICONS = {
   html: HtmlIcon,
@@ -22,7 +40,9 @@ const SKILL_ICONS = {
  * SkillNodeCard 컴포넌트
  *
  * Skill Tree 의 노드 하나입니다. 아이콘 · 기술 이름 · 숙련도 바 · 사용 프로젝트 수를 보여줍니다.
- * 누르면 선택되어 상세 패널에 내용이 표시됩니다. 마우스를 올리면 살짝 떠오릅니다.
+ * 누르면 선택되어 상세 패널에 내용이 표시됩니다.
+ * 마우스를 올리거나 키보드로 포커스하거나 터치하면 카드가 떠오르고, 로고가 한 바퀴 돌며 빛납니다.
+ * 로고에는 기술 이름 · 숙련도 툴팁이 표시됩니다.
  *
  * Props:
  * @param {object} skill - { id, name, level, projectCount } [Required]
@@ -36,6 +56,7 @@ const SKILL_ICONS = {
  */
 function SkillNodeCard({ skill, totalProjects, isSelected = false, onSelect, detailPanelId }) {
   const Icon = SKILL_ICONS[skill.id];
+  const touchProps = useTouchHover({ releaseDelay: 600 });
 
   return (
     <ButtonBase
@@ -43,7 +64,8 @@ function SkillNodeCard({ skill, totalProjects, isSelected = false, onSelect, det
       aria-pressed={ isSelected }
       aria-controls={ detailPanelId }
       aria-label={ `${skill.name} 자세히 보기` }
-      sx={{
+      { ...touchProps }
+      sx={[{
         width: '100%',
         maxWidth: 220,
         mx: 'auto',
@@ -58,33 +80,24 @@ function SkillNodeCard({ skill, totalProjects, isSelected = false, onSelect, det
         border: '2px solid',
         borderColor: isSelected ? 'var(--color-primary)' : 'var(--color-border)',
         boxShadow: isSelected ? '0 8px 20px rgba(112, 181, 31, 0.25)' : '0 1px 3px rgba(0, 0, 0, 0.06)',
+        willChange: 'transform',
         transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease',
-        '&:hover': {
-          transform: 'translateY(-4px)',
-          borderColor: 'var(--color-primary)',
-          boxShadow: '0 10px 22px rgba(0, 0, 0, 0.12)',
-        },
         '&.Mui-focusVisible': { outline: '3px solid var(--color-primary)', outlineOffset: 2 },
-        '@media (prefers-reduced-motion: reduce)': { transition: 'none', '&:hover': { transform: 'none' } },
-      }}
+      },
+      nodeHoverSx,
+      {
+        [REDUCED_MOTION_MEDIA]: {
+          transition: 'none',
+          '&&, && .skill-logo__icon': { transform: 'none', transition: 'none' },
+        },
+      }]}
     >
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flexShrink: 0,
-            width: { xs: 32, md: 36 },
-            height: { xs: 32, md: 36 },
-            borderRadius: 2,
-            bgcolor: isSelected ? 'var(--color-primary)' : 'var(--color-primary-light)',
-            color: 'var(--color-text-primary)',
-            transition: 'background-color 0.2s ease',
-          }}
-        >
-          {Icon && <Icon />}
-        </Box>
+        <SkillLogoBadge
+          icon={ Icon }
+          tooltip={ `${skill.name} · ${SKILL_LEVELS[skill.level]}` }
+          isSelected={ isSelected }
+        />
         <Box
           component="span"
           sx={{

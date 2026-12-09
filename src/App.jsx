@@ -3,6 +3,7 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 
 import NavigationBar from './components/common/navigation-bar.jsx';
+import ReadingProgressBar from './components/common/reading-progress-bar.jsx';
 import SiteFooter from './components/common/site-footer.jsx';
 import HomePage from './pages/home-page.jsx';
 import AboutPage from './pages/about-page.jsx';
@@ -18,6 +19,7 @@ function App() {
 
   return (
     <Box sx={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <ReadingProgressBar />
       <NavigationBar />
 
       <Box

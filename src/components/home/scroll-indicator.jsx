@@ -2,6 +2,7 @@ import Box from '@mui/material/Box';
 import { keyframes } from '@mui/material/styles';
 import ArrowDownwardRoundedIcon from '@mui/icons-material/ArrowDownwardRounded';
 
+import { TOUCH_MEDIA } from '../../hooks/use-device-type.js';
 import { scrollToId } from '../../utils/scroll-to-id.js';
 
 /** 화살표가 아래로 빠졌다가 위에서 다시 들어오는 움직임 */
@@ -17,7 +18,7 @@ const arrowDrop = keyframes`
  *
  * 다음 섹션으로 내려가게 안내하는 작은 글래스모피즘 필(pill) 버튼입니다.
  * 반투명 유리 배경 + 얇은 테두리 안에 안내 문구와 동그란 화살표 칩이 들어갑니다.
- * 누르면 targetId 요소로 부드럽게 스크롤합니다.
+ * 누르면 targetId 요소로 부드럽게 스크롤합니다. 터치 화면에서는 높이를 44px 로 키워 누르기 쉽게 합니다.
  * 화살표 애니메이션은 몇 번만 반복하고 멈추며, 마우스를 올리면 한 번 더 움직입니다. (동작 줄이기 설정 시 없음)
  *
  * Props:
@@ -69,6 +70,7 @@ function ScrollIndicator({ targetId, text = 'SCROLL', label = '다음 섹션으�
         },
         '&:hover .scroll-indicator__arrow svg': { animation: `${arrowDrop} 0.6s ease-in-out` },
         '&:focus-visible': { outline: '2px solid #FFFFFF', outlineOffset: 3 },
+        [TOUCH_MEDIA]: { minHeight: 44, pl: 2.25, pr: 0.75, fontSize: '0.85rem', '& .scroll-indicator__arrow': { width: 30, height: 30 } },
         '@media (prefers-reduced-motion: reduce)': {
           transition: 'none',
           '&:hover, &:focus-visible': { transform: 'none' },

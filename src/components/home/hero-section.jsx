@@ -13,6 +13,7 @@ import HeroColorToggle from './hero-color-toggle.jsx';
 import HeroCtaGroup from './hero-cta-group.jsx';
 import HeroSocialLinks from './hero-social-links.jsx';
 import ScrollIndicator from './scroll-indicator.jsx';
+import useDeviceType from '../../hooks/use-device-type.js';
 import useTypingText from '../../hooks/use-typing-text.js';
 
 const HEADLINE_FONT = '"Black Han Sans", "Pretendard", "Malgun Gothic", sans-serif';
@@ -50,12 +51,38 @@ const GREEN_MODE_VARS = {
 };
 
 /**
+ * 기기별 레이아웃 값
+ * - 데스크톱(1200px~): 여유로운 여백, 큰 헤드라인(h1 크기), 텍스트 7 : 코드 카드 5
+ * - 태블릿(768~1199px): 여백 · 글자 축소, 텍스트 6 : 코드 카드 6
+ * - 모바일(~767px): 세로 한 줄 배치(가운데 정렬), 코드 카드 숨김, 헤드라인 h2 크기
+ * spacing · padding 은 MUI 간격 단위(1 = 8px)
+ */
+const HERO_LAYOUT = {
+  desktop: {
+    minHeight: 600, px: 7, pt: 10, pb: 4, columnSpacing: 5, stackSpacing: 3.25,
+    textSize: 7, cardSize: 5,
+    headline: '3rem', greeting: '1.2rem', badge: '0.9rem', align: 'left',
+  },
+  tablet: {
+    minHeight: 520, px: 5, pt: 7, pb: 3, columnSpacing: 3, stackSpacing: 2.75,
+    textSize: 6, cardSize: 6,
+    headline: '2.25rem', greeting: '1.05rem', badge: '0.85rem', align: 'left',
+  },
+  mobile: {
+    minHeight: 540, px: 2.5, pt: 6, pb: 2, columnSpacing: 0, stackSpacing: 2.25,
+    textSize: 12, cardSize: 0,
+    headline: '2rem', greeting: '1rem', badge: '0.8rem', align: 'center',
+  },
+};
+
+/**
  * HeroSection 컴포넌트
  *
  * 홈 첫 화면입니다.
  * - 배경: 남색 그라데이션 + 회로 격자 패턴 + CSS 도형 (HeroBackground)
  * - 왼쪽: 소개 배지, 인사, 헤드라인(둘째 줄 타이핑 효과), 주요·보조 CTA, 소셜 링크
  * - 오른쪽: 코드 에디터 모양 자기소개 카드 (모바일에서는 숨김)
+ * - 반응형: useDeviceType 으로 모바일 · 태블릿 · 데스크톱을 구분해 HERO_LAYOUT 값을 적용
  * - 아래: 스크롤 유도 아이콘 (About Me 섹션으로 이동)
  * - 오른쪽 아래 초록 점: 누르면 Hero 가 밝은 초록 테마로 바뀜 (다시 누르면 원래 색)
  *
@@ -68,6 +95,9 @@ const GREEN_MODE_VARS = {
 function HeroSection({ id = 'hero' }) {
   const isReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const [isGreenMode, setIsGreenMode] = useState(false);
+  const { isMobile, isDesktop } = useDeviceType();
+  const layout = HERO_LAYOUT[isMobile ? 'mobile' : isDesktop ? 'desktop' : 'tablet'];
+  const isCentered = layout.align === 'center';
   const { typedText, isDone } = useTypingText(HEADLINE_TYPED, {
     speed: TYPING_SPEED_MS,
     startDelay: TYPING_START_MS,
@@ -88,7 +118,7 @@ function HeroSection({ id = 'hero' }) {
         overflow: 'hidden',
         borderRadius: 3,
         color: TEXT_MAIN,
-        minHeight: { xs: 560, md: 540 },
+        minHeight: layout.minHeight,
         display: 'flex',
         flexDirection: 'column',
         /* 밝은 초록 모드: Hero 안의 포인트색 변수만 바꿔 버튼 · 링크 hover 색을 흰색 계열로 */
@@ -106,14 +136,17 @@ function HeroSection({ id = 'hero' }) {
           flex: 1,
           display: 'flex',
           alignItems: 'center',
-          px: { xs: 3, md: 6 },
-          pt: { xs: 6, md: 8 },
-          pb: { xs: 3, md: 4 },
+          px: layout.px,
+          pt: layout.pt,
+          pb: layout.pb,
         }}
       >
-        <Grid container spacing={{ xs: 5, md: 4 }} sx={{ alignItems: 'center', width: '100%' }}>
-          <Grid size={{ xs: 12, md: 7 }}>
-            <Stack spacing={{ xs: 2.5, md: 3 }} sx={{ alignItems: { xs: 'center', md: 'flex-start' }, textAlign: { xs: 'center', md: 'left' } }}>
+        <Grid container spacing={ layout.columnSpacing } sx={{ alignItems: 'center', width: '100%' }}>
+          <Grid size={ layout.textSize }>
+            <Stack
+              spacing={ layout.stackSpacing }
+              sx={{ alignItems: isCentered ? 'center' : 'flex-start', textAlign: layout.align }}
+            >
               {/* 소개 배지 */}
               <Box
                 sx={{
@@ -127,7 +160,7 @@ function HeroSection({ id = 'hero' }) {
                   bgcolor: 'rgba(112, 181, 31, 0.12)',
                   color: accent,
                   transition: 'color 0.6s ease',
-                  fontSize: { xs: '0.8rem', md: '0.875rem' },
+                  fontSize: layout.badge,
                   fontWeight: 700,
                   ...fadeUpStyle(0),
                 }}
@@ -137,7 +170,7 @@ function HeroSection({ id = 'hero' }) {
               </Box>
 
               {/* 이름 */}
-              <Typography sx={{ color: TEXT_SUB, fontSize: { xs: '1rem', md: '1.15rem' }, fontWeight: 500, ...fadeUpStyle(0.15) }}>
+              <Typography sx={{ color: TEXT_SUB, fontSize: layout.greeting, lineHeight: 1.5, fontWeight: 500, ...fadeUpStyle(0.15) }}>
                 안녕하세요, <Box component="strong" sx={{ color: TEXT_MAIN }}>정세희</Box>입니다.
               </Typography>
 
@@ -149,8 +182,8 @@ function HeroSection({ id = 'hero' }) {
                   m: 0,
                   fontFamily: HEADLINE_FONT,
                   fontWeight: 400,
-                  fontSize: { xs: '2rem', sm: '2.6rem', md: '2.8rem' },
-                  lineHeight: 1.2,
+                  fontSize: layout.headline,
+                  lineHeight: isMobile ? 1.3 : 1.2,
                   letterSpacing: '0.01em',
                   wordBreak: 'keep-all',
                 }}
@@ -182,8 +215,8 @@ function HeroSection({ id = 'hero' }) {
               </Typography>
 
               {/* 행동 유도: 주요·보조 CTA */}
-              <Box sx={{ pt: 1, width: { xs: '100%', sm: 'auto' }, display: 'flex', justifyContent: { xs: 'center', md: 'flex-start' } }}>
-                <HeroCtaGroup delay={ actionDelay } />
+              <Box sx={{ pt: isMobile ? 0.5 : 1, width: isMobile ? '100%' : 'auto', display: 'flex', justifyContent: isCentered ? 'center' : 'flex-start' }}>
+                <HeroCtaGroup delay={ actionDelay } isStacked={ isMobile } />
               </Box>
 
               {/* 소셜 링크 */}
@@ -191,13 +224,15 @@ function HeroSection({ id = 'hero' }) {
             </Stack>
           </Grid>
 
-          <Grid size={{ xs: 12, md: 5 }} sx={{ display: { xs: 'none', sm: 'block' } }}>
-            <HeroCodeCard delay={ 0.6 } />
-          </Grid>
+          {!isMobile && (
+            <Grid size={ layout.cardSize }>
+              <HeroCodeCard delay={ 0.6 } />
+            </Grid>
+          )}
         </Grid>
       </Container>
 
-      <Box sx={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'center', pb: { xs: 2.5, md: 3 } }}>
+      <Box sx={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'center', pb: isMobile ? 2 : 3 }}>
         <ScrollIndicator targetId="about" text="더 알아보기" label="About Me 섹션으로 이동" />
       </Box>
     </Box>

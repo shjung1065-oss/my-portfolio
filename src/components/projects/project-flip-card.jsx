@@ -6,6 +6,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import ThreeSixtyIcon from '@mui/icons-material/ThreeSixty';
 
+import InteractiveButton from '../ui/interactive-button.jsx';
 import ProjectLinkButtons from './project-link-buttons.jsx';
 import ProjectThumbnail from './project-thumbnail.jsx';
 import TechStackBadges from './tech-stack-badges.jsx';
@@ -156,7 +157,8 @@ function ProjectFlipCard({ project }) {
           <TechStackBadges items={ project.tech_stack } isCompact />
 
           <Box sx={{ mt: 'auto', display: 'flex', flexDirection: 'column', gap: 1.25, pt: 1 }}>
-            <Button
+            <InteractiveButton
+              tone="navy"
               component={ RouterLink }
               to={ `/projects/${project.id}` }
               variant="contained"
@@ -167,11 +169,11 @@ function ProjectFlipCard({ project }) {
                 fontWeight: 800,
                 bgcolor: 'var(--color-navy)',
                 color: 'var(--color-on-navy)',
-                '&:hover': { bgcolor: 'var(--color-navy)', opacity: 0.9 },
+                '&:hover': { bgcolor: 'var(--color-navy)' },
               }}
             >
               자세히 보기
-            </Button>
+            </InteractiveButton>
             <ProjectLinkButtons project={ project } isCompact hasDetailButton={ false } />
             {isTouchDevice && (
               <Button

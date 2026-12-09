@@ -27,18 +27,25 @@ const shine = keyframes`
  * - 주요 CTA: '프로젝트 보기' (테마 초록 + 말풍선 꼬리, 등장 시 빛이 스침) → #projects 로 스크롤
  * - 보조 CTA: '연락하기' (테두리 버튼) → #contact(방명록 문의)로 스크롤
  *
+ * 모바일(isStacked)에서는 버튼을 세로로 쌓고 전체 너비(최대 360px)로, 그 외에는 가로로 나란히 둡니다.
+ * 두 버튼 모두 높이 48px 이상으로 터치하기 쉽게 맞췄습니다.
+ *
  * Props:
  * @param {number} delay - 등장 애니메이션 시작 지연(초) [Optional, 기본값: 0]
+ * @param {boolean} isStacked - 세로 배치 + 전체 너비 여부 (모바일) [Optional, 기본값: false]
  *
  * Example usage:
- * <HeroCtaGroup delay={ 1.1 } />
+ * <HeroCtaGroup delay={ 1.1 } isStacked={ isMobile } />
  */
-function HeroCtaGroup({ delay = 0 }) {
+function HeroCtaGroup({ delay = 0, isStacked = false }) {
+  /** 세로 배치일 때 버튼 공통 너비 */
+  const widthSx = isStacked ? { width: '100%', maxWidth: 360 } : { width: 'auto' };
+
   return (
     <Stack
-      direction={{ xs: 'column', sm: 'row' }}
-      spacing={ 2 }
-      sx={{ alignItems: 'center', width: { xs: '100%', sm: 'auto' } }}
+      direction={ isStacked ? 'column' : 'row' }
+      spacing={ isStacked ? 1.75 : 2 }
+      sx={{ alignItems: 'center', width: isStacked ? '100%' : 'auto' }}
     >
       <Button
         href="#projects"
@@ -49,12 +56,12 @@ function HeroCtaGroup({ delay = 0 }) {
         endIcon={ <ArrowForwardIcon /> }
         sx={{
           position: 'relative',
-          width: { xs: '100%', sm: 'auto' },
-          maxWidth: { xs: 280, sm: 'none' },
+          ...widthSx,
+          minHeight: 52,
           px: 3.5,
           py: 1.5,
           borderRadius: '28px',
-          fontSize: { xs: '1rem', md: '1.075rem' },
+          fontSize: isStacked ? '1rem' : '1.075rem',
           fontWeight: 800,
           color: NAVY,
           bgcolor: 'var(--color-primary)',
@@ -97,12 +104,12 @@ function HeroCtaGroup({ delay = 0 }) {
         size="large"
         startIcon={ <ForumOutlinedIcon /> }
         sx={{
-          width: { xs: '100%', sm: 'auto' },
-          maxWidth: { xs: 280, sm: 'none' },
+          ...widthSx,
+          minHeight: 48,
           px: 3,
           py: 1.4,
           borderRadius: '28px',
-          fontSize: { xs: '0.95rem', md: '1rem' },
+          fontSize: isStacked ? '0.95rem' : '1rem',
           fontWeight: 700,
           color: '#FFFFFF',
           borderColor: 'rgba(255, 255, 255, 0.4)',

@@ -9,6 +9,26 @@
  * Example usage:
  * <Button href="#projects" onClick={ scrollToId('projects') }>프로젝트 보기</Button>
  */
+/**
+ * id 로 찾은 섹션까지 고정 헤더 높이만큼 띄워서 부드럽게 스크롤합니다.
+ * 사용자가 '동작 줄이기'를 켠 경우에는 애니메이션 없이 바로 이동합니다.
+ *
+ * @param {string} id - 스크롤할 요소의 id
+ * @param {number} offset - 위쪽에 남길 여백(px, 보통 헤더 높이) [기본값: 72]
+ * @returns {boolean} 요소를 찾아 스크롤했으면 true
+ *
+ * Example usage:
+ * smoothScrollToSection('skills', 72);
+ */
+export const smoothScrollToSection = (id, offset = 72) => {
+  const target = document.getElementById(id);
+  if (!target) return false;
+  const top = target.getBoundingClientRect().top + window.scrollY - offset;
+  const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: Math.max(top, 0), behavior: isReducedMotion ? 'auto' : 'smooth' });
+  return true;
+};
+
 export const scrollToId = (id) => (event) => {
   const target = document.getElementById(id);
   if (!target) return;

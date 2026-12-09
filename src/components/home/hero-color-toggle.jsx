@@ -3,6 +3,8 @@ import ButtonBase from '@mui/material/ButtonBase';
 import Tooltip from '@mui/material/Tooltip';
 import { keyframes } from '@mui/material/styles';
 
+import { MOBILE_MEDIA, TOUCH_MEDIA } from '../../hooks/use-device-type.js';
+
 const dotIn = keyframes`
   from { opacity: 0; transform: scale(0.85); }
   to { opacity: 1; transform: scale(1); }
@@ -20,7 +22,8 @@ const pulse = keyframes`
  * Hero 오른쪽 아래의 작은 초록 점 버튼입니다.
  * 누르면 Hero 를 밝은 초록 테마로 바꾸고, 다시 누르면 원래 색으로 돌아옵니다.
  * 초록 배경에서도 보이도록 켜진 상태의 점은 흰색입니다.
- * 점은 10px 이지만 누르기 쉽도록 실제 클릭 영역은 32px 입니다.
+ * 점은 10px 이지만 누르기 쉽도록 실제 클릭 영역은 32px(터치 화면 44px) 입니다.
+ * 모바일에서는 본문(버튼 · 소셜 링크)과 겹치지 않게 오른쪽 아래 모서리로 옮깁니다.
  *
  * Props:
  * @param {boolean} isActive - 밝은 초록 모드 여부 [Required]
@@ -54,6 +57,10 @@ function HeroColorToggle({ isActive, onToggle }) {
           animation: `${dotIn} 1s ease-out 0.7s forwards`,
           '&.Mui-focusVisible': { outline: '2px solid #A3D16A', outlineOffset: 2 },
           '&:hover .hero-color-toggle__dot': { transform: 'scale(1.4)' },
+          /* 터치 화면: 손가락으로 누르기 쉬운 44px 영역 (점 위치는 그대로) */
+          [TOUCH_MEDIA]: { width: 44, height: 44, mb: '-17px', mr: '-17px' },
+          /* 모바일: 본문과 떨어진 오른쪽 아래 모서리 */
+          [MOBILE_MEDIA]: { bottom: 6, right: 6, mb: 0, mr: 0 },
           '@media (prefers-reduced-motion: reduce)': { animation: 'none', opacity: 1 },
         }}
       >

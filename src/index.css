@@ -95,6 +95,55 @@
   --color-on-navy: #14181F;
 }
 
+/**
+ * 테마 전환 애니메이션
+ * - @property 로 색상 변수를 '<color>' 타입으로 등록하면 변수 값 자체가 transition 됩니다.
+ *   → 변수를 쓰는 모든 요소의 색이 따로 transition 을 주지 않아도 함께 부드럽게 바뀝니다.
+ * - data-theme-animating 은 토글하는 순간에만 잠깐 붙습니다. (첫 로딩 · 평소에는 애니메이션 없음)
+ * - 그라데이션 변수(--gradient-hero)는 보간할 수 없어 즉시 바뀝니다.
+ */
+@property --color-primary { syntax: '<color>'; inherits: true; initial-value: #70B51F; }
+@property --color-primary-light { syntax: '<color>'; inherits: true; initial-value: #A3D16A; }
+@property --color-primary-dark { syntax: '<color>'; inherits: true; initial-value: #4F8A12; }
+@property --color-secondary { syntax: '<color>'; inherits: true; initial-value: #00703C; }
+@property --color-accent { syntax: '<color>'; inherits: true; initial-value: #4D5770; }
+@property --color-bg-primary { syntax: '<color>'; inherits: true; initial-value: #FFFFFF; }
+@property --color-bg-secondary { syntax: '<color>'; inherits: true; initial-value: #F3F3F3; }
+@property --color-text-primary { syntax: '<color>'; inherits: true; initial-value: #222222; }
+@property --color-text-secondary { syntax: '<color>'; inherits: true; initial-value: #555555; }
+@property --color-text-muted { syntax: '<color>'; inherits: true; initial-value: #999999; }
+@property --color-button-primary { syntax: '<color>'; inherits: true; initial-value: #70B51F; }
+@property --color-button-hover { syntax: '<color>'; inherits: true; initial-value: #4F8A12; }
+@property --color-link { syntax: '<color>'; inherits: true; initial-value: #00703C; }
+@property --color-link-hover { syntax: '<color>'; inherits: true; initial-value: #4D5770; }
+@property --color-border { syntax: '<color>'; inherits: true; initial-value: #D8D8D8; }
+@property --color-on-primary { syntax: '<color>'; inherits: true; initial-value: #FFFFFF; }
+@property --color-ivory { syntax: '<color>'; inherits: true; initial-value: #FAF6EE; }
+@property --color-ivory-line { syntax: '<color>'; inherits: true; initial-value: #E8E0D0; }
+@property --color-navy { syntax: '<color>'; inherits: true; initial-value: #1F2A44; }
+@property --color-on-navy { syntax: '<color>'; inherits: true; initial-value: #FFFFFF; }
+
+:root {
+  --theme-transition-duration: 0.5s;
+  --theme-transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root[data-theme-animating] {
+  transition-property:
+    --color-primary, --color-primary-light, --color-primary-dark, --color-secondary, --color-accent,
+    --color-bg-primary, --color-bg-secondary, --color-text-primary, --color-text-secondary, --color-text-muted,
+    --color-button-primary, --color-button-hover, --color-link, --color-link-hover, --color-border,
+    --color-on-primary, --color-ivory, --color-ivory-line, --color-navy, --color-on-navy, background-color;
+  transition-duration: var(--theme-transition-duration);
+  transition-timing-function: var(--theme-transition-easing);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme-animating] {
+    transition: none;
+  }
+}
+
 /* 모바일: 히어로 그라데이션을 세로로 */
 @media (max-width: 767px) {
   :root:not([data-theme="dark"]) {

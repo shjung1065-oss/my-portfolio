@@ -8,6 +8,7 @@ import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 
+import InteractiveButton from '../ui/interactive-button.jsx';
 import ProjectFlipCard from './project-flip-card.jsx';
 import ProjectCardSkeleton from './project-card-skeleton.jsx';
 import useProjects from '../../hooks/use-projects.js';
@@ -123,7 +124,8 @@ function HomeProjectsSection({ label }) {
         )}
 
         <Box sx={{ display: 'flex', justifyContent: 'center', mt: { xs: 3, md: 4 } }}>
-          <Button
+          <InteractiveButton
+            tone="outline"
             component={ RouterLink }
             to="/projects"
             variant="outlined"
@@ -135,14 +137,13 @@ function HomeProjectsSection({ label }) {
               fontWeight: 700,
               color: 'var(--color-secondary)',
               borderColor: 'var(--color-secondary)',
-              transition: 'background-color 0.2s ease, transform 0.2s ease',
               '& .MuiButton-endIcon': { transition: 'transform 0.2s ease' },
-              '&:hover': { borderColor: 'var(--color-secondary)', bgcolor: 'var(--color-primary-light)', transform: 'translateY(-2px)' },
-              '&:hover .MuiButton-endIcon': { transform: 'translateX(4px)' },
+              '&:hover': { borderColor: 'var(--color-secondary)', bgcolor: 'transparent' },
+              '&:hover .MuiButton-endIcon, &.Mui-focusVisible .MuiButton-endIcon': { transform: 'translateX(4px)' },
             }}
           >
             {!isLoading && projects.length > 0 ? `프로젝트 ${projects.length}개 모두 보기` : '더 보기'}
-          </Button>
+          </InteractiveButton>
         </Box>
       </CardContent>
     </Card>

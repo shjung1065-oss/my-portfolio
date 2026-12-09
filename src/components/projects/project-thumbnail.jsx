@@ -56,7 +56,8 @@ function ProjectThumbnail({ src, alt, title, coverImageUrl, coverEmoji, isPriori
             fontSize: { xs: '3rem', md: '4rem' },
             lineHeight: 1,
             filter: 'drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2))',
-            transition: 'transform 0.4s ease',
+            willChange: 'transform',
+            transition: 'transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)',
           }}
         >
           {coverEmoji}
@@ -134,7 +135,9 @@ function ProjectThumbnail({ src, alt, title, coverImageUrl, coverEmoji, isPriori
             objectFit: 'cover',
             objectPosition: isCoverPhoto ? 'center' : 'top center',
             opacity: status === 'loaded' ? 1 : 0,
-            transition: 'opacity 0.4s ease, transform 0.4s ease',
+            filter: 'saturate(1) brightness(1)',
+            willChange: 'transform',
+            transition: 'opacity 0.4s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s ease',
           }}
         />
       )}

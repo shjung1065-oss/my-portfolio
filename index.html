@@ -4,6 +4,31 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <!--
+      다크모드 깜빡임 방지: React 가 뜨기 전에 저장된 설정(없으면 시스템 설정)으로 data-theme 을 먼저 넣습니다.
+      저장 키 'portfolio-theme' 은 src/utils/theme-mode.js 의 STORAGE_KEY 와 같아야 합니다.
+    -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var theme = 'light';
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          if (saved === 'light' || saved === 'dark') theme = saved;
+          else if (window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+        } catch (e) {
+          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+        }
+        root.setAttribute('data-theme', theme);
+        root.style.colorScheme = theme;
+      })();
+    </script>
+    <style>
+      /* CSS 번들이 로드되기 전에도 배경색이 테마와 맞도록 */
+      html[data-theme='light'] { background-color: #FFFFFF; }
+      html[data-theme='dark'] { background-color: #16191D; }
+    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
