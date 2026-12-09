@@ -41,6 +41,13 @@
   --color-ivory-line: #E8E0D0;
   --color-navy: #1F2A44;
   --color-on-navy: #FFFFFF;
+
+  /**
+   * 남색 배경 전용 강조색 (헤더 · Hero · 카드 오버레이처럼 모드와 상관없이 항상 남색인 영역)
+   * ⚠️ 다크모드 블록에서 바꾸지 않습니다. --color-primary-light 는 다크모드에서 어두운 초록(#3A5A1A)이
+   *    되어 남색 위에서 보이지 않으므로, 남색 위 글자 · 테두리에는 이 변수를 씁니다. (#1F2A44 대비 약 8:1)
+   */
+  --color-accent-on-navy: #A3D16A;
 }
 
 /* 시스템 다크모드 자동 적용 (수동으로 light를 고르면 제외) */

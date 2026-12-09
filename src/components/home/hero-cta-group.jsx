@@ -85,10 +85,10 @@ function HeroCtaGroup({ delay = 0, isStacked = false }) {
           },
           '& .MuiButton-endIcon': { transition: 'transform 0.2s ease' },
           '&:hover': {
-            bgcolor: 'var(--color-primary-light)',
+            bgcolor: 'var(--color-accent-on-navy)',
             boxShadow: '0 10px 24px rgba(112, 181, 31, 0.35)',
           },
-          '&:hover::after': { borderTopColor: 'var(--color-primary-light)' },
+          '&:hover::after': { borderTopColor: 'var(--color-accent-on-navy)' },
           '&:hover .MuiButton-endIcon': { transform: 'translateX(4px)' },
           '&:focus-visible': { outline: '3px solid #FFFFFF', outlineOffset: 3 },
           '@media (prefers-reduced-motion: reduce)': { animation: 'none', opacity: 1 },
@@ -117,8 +117,8 @@ function HeroCtaGroup({ delay = 0, isStacked = false }) {
           animation: `${popIn} 0.5s ease-out ${delay + 0.15}s forwards`,
           transition: 'border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease',
           '&:hover': {
-            borderColor: 'var(--color-primary-light)',
-            color: 'var(--color-primary-light)',
+            borderColor: 'var(--color-accent-on-navy)',
+            color: 'var(--color-accent-on-navy)',
             bgcolor: 'rgba(163, 209, 106, 0.08)',
           },
           '&:focus-visible': { outline: '3px solid #FFFFFF', outlineOffset: 3 },

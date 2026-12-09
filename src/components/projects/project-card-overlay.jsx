@@ -103,7 +103,7 @@ function ProjectCardOverlay({ techStack = [], contribution }) {
             <ArrowForwardIcon sx={{ fontSize: 18 }} />
           </Box>
           {contribution != null && (
-            <Box component="span" sx={{ color: 'var(--color-primary-light)', fontSize: '0.8rem', fontWeight: 700 }}>
+            <Box component="span" sx={{ color: 'var(--color-accent-on-navy)', fontSize: '0.8rem', fontWeight: 700 }}>
               기여도 {contribution}%
             </Box>
           )}

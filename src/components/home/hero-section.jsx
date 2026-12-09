@@ -19,7 +19,8 @@ import useTypingText from '../../hooks/use-typing-text.js';
 const HEADLINE_FONT = '"Black Han Sans", "Pretendard", "Malgun Gothic", sans-serif';
 const TEXT_MAIN = '#FFFFFF';
 const TEXT_SUB = 'rgba(255, 255, 255, 0.78)';
-const ACCENT = 'var(--color-primary-light)';
+/** Hero 배경은 모드와 상관없이 남색이므로 남색 전용 강조색 사용 (다크모드 대비 유지) */
+const ACCENT = 'var(--color-accent-on-navy)';
 
 const HEADLINE_FIRST = '당신의 불편을 듣고,';
 const HEADLINE_TYPED = '화면으로 답합니다';
@@ -48,6 +49,7 @@ const GREEN_MODE_ACCENT = '#1F2A44';
 const GREEN_MODE_VARS = {
   '--color-primary': '#FFFFFF',
   '--color-primary-light': '#E4F7D2',
+  '--color-accent-on-navy': '#E4F7D2',
 };
 
 /**

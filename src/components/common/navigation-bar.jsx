@@ -102,7 +102,7 @@ function NavigationBar() {
           </Box>
           <Box
             component="span"
-            sx={{ color: 'var(--color-primary-light)', fontWeight: 600, fontSize: { xs: '0.7rem', sm: '0.8rem', md: '0.875rem' } }}
+            sx={{ color: 'var(--color-accent-on-navy)', fontWeight: 600, fontSize: { xs: '0.7rem', sm: '0.8rem', md: '0.875rem' } }}
           >
             소통하는 프론트엔드 개발자
           </Box>

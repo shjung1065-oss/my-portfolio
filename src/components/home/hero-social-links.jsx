@@ -69,8 +69,8 @@ function HeroSocialLinks({ delay = 0 }) {
                 transition: 'transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease',
                 '&:hover': {
                   transform: 'translateY(-3px)',
-                  color: 'var(--color-primary-light)',
-                  borderColor: 'var(--color-primary-light)',
+                  color: 'var(--color-accent-on-navy)',
+                  borderColor: 'var(--color-accent-on-navy)',
                   bgcolor: 'rgba(163, 209, 106, 0.1)',
                 },
                 '&:focus-visible': { outline: '2px solid #FFFFFF', outlineOffset: 2 },
