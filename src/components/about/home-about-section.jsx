@@ -78,7 +78,7 @@ function HomeAboutSection({ label }) {
                 {section.title}
               </Typography>
               <Typography sx={{ color: 'var(--color-text-secondary)', fontSize: { xs: '0.95rem', md: '1rem' }, lineHeight: 1.6 }}>
-                {section.content}
+                {section.summary ?? section.content}
               </Typography>
             </Box>
           ))}
