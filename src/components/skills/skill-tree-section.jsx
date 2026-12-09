@@ -1,23 +1,20 @@
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Grid from '@mui/material/Grid';
 
-import BranchConnector from './branch-connector.jsx';
-import SkillDetailPanel from './skill-detail-panel.jsx';
-import SkillNodeCard from './skill-node-card.jsx';
+import SkillCard from './skill-card.jsx';
+import SkillDetailDialog from './skill-detail-dialog.jsx';
 import SectionHeader from '../ui/section-header.jsx';
-import { SKILLS, TOTAL_PROJECTS, TREE_ROWS } from '../../utils/skill-tree-data.js';
-
-const DETAIL_PANEL_ID = 'skill-detail-panel';
+import { SKILL_ORDER, SKILLS, TOTAL_PROJECTS } from '../../utils/skill-tree-data.js';
 
 /**
  * SkillTreeSection 컴포넌트
  *
  * 홈 페이지의 Skill Tree 섹션입니다.
- * - 왼쪽(모바일: 위): 학습 순서대로 이어진 기술 트리 (HTML · CSS → JavaScript → React · Node.js → Supabase)
- * - 오른쪽(모바일: 아래): 선택한 기술의 상세 패널
+ * - 배운 순서(STEP 1 ~ 4)대로 놓은 스킬 카드 그리드 (모바일 2열 · 태블릿 이상 3열)
+ * - 카드를 누르면 상세 팝업(SkillDetailDialog)이 열립니다.
  * 바깥 카드 모양은 홈의 다른 섹션(SectionCard)과 같게 맞췄습니다.
  *
  * Props:
@@ -27,7 +24,14 @@ const DETAIL_PANEL_ID = 'skill-detail-panel';
  * <SkillTreeSection label="SECTION 03" />
  */
 function SkillTreeSection({ label }) {
-  const [selectedId, setSelectedId] = useState(TREE_ROWS[0][0]);
+  /** 닫히는 애니메이션 동안 내용이 사라지지 않도록 선택 기술과 열림 상태를 따로 관리 */
+  const [selectedId, setSelectedId] = useState(SKILL_ORDER[0]);
+  const [isDetailOpen, setIsDetailOpen] = useState(false);
+
+  const openDetail = (skillId) => {
+    setSelectedId(skillId);
+    setIsDetailOpen(true);
+  };
 
   return (
     <Card
@@ -59,7 +63,7 @@ function SkillTreeSection({ label }) {
           titleId="skills-title"
           description={ (
             <>
-              위에서 아래로 배운 순서예요. 기술을 누르면 할 수 있는 일을 볼 수 있어요.
+              STEP 1부터 배운 순서예요. 카드를 누르면 할 수 있는 일과 사용한 프로젝트를 자세히 볼 수 있어요.
               <Box component="span" sx={{ display: 'block', color: 'var(--color-text-muted)', fontSize: '0.85rem' }}>
                 숙련도는 % 대신 배우는 중 · 써 봤어요 · 프로젝트에 적용했어요 3단계로 표시했어요.
               </Box>
@@ -67,42 +71,22 @@ function SkillTreeSection({ label }) {
           ) }
         />
 
-        <Grid container spacing={{ xs: 3, md: 4 }} sx={{ alignItems: 'stretch' }}>
-          <Grid size={{ xs: 12, md: 7 }}>
-            <Box role="group" aria-label="기술 트리">
-              {TREE_ROWS.map((row, rowIndex) => (
-                <Fragment key={ row.join('-') }>
-                  {rowIndex > 0 && <BranchConnector isMerge={ TREE_ROWS[rowIndex - 1].length > row.length } />}
-                  <Box
-                    sx={{
-                      display: 'grid',
-                      gridTemplateColumns: row.length > 1 ? '1fr 1fr' : '1fr',
-                      width: row.length > 1 ? '100%' : '50%',
-                      mx: 'auto',
-                      gap: { xs: 1.5, md: 2 },
-                    }}
-                  >
-                    {row.map((skillId) => (
-                      <SkillNodeCard
-                        key={ skillId }
-                        skill={ SKILLS[skillId] }
-                        totalProjects={ TOTAL_PROJECTS }
-                        isSelected={ selectedId === skillId }
-                        onSelect={ setSelectedId }
-                        detailPanelId={ DETAIL_PANEL_ID }
-                      />
-                    ))}
-                  </Box>
-                </Fragment>
-              ))}
-            </Box>
-          </Grid>
-
-          <Grid size={{ xs: 12, md: 5 }}>
-            <SkillDetailPanel id={ DETAIL_PANEL_ID } skill={ SKILLS[selectedId] } totalProjects={ TOTAL_PROJECTS } />
-          </Grid>
+        <Grid component="ul" container spacing={{ xs: 1.5, md: 2 }} sx={{ listStyle: 'none', m: 0, p: 0 }}>
+          {SKILL_ORDER.map((skillId) => (
+            <Grid component="li" key={ skillId } size={{ xs: 6, sm: 4 }}>
+              <SkillCard skill={ SKILLS[skillId] } totalProjects={ TOTAL_PROJECTS } onSelect={ openDetail } />
+            </Grid>
+          ))}
         </Grid>
       </CardContent>
+
+      <SkillDetailDialog
+        isOpen={ isDetailOpen }
+        skill={ SKILLS[selectedId] }
+        totalProjects={ TOTAL_PROJECTS }
+        onClose={ () => setIsDetailOpen(false) }
+        onSelect={ setSelectedId }
+      />
     </Card>
   );
 }

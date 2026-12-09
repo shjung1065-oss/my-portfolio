@@ -5,7 +5,7 @@ import Tooltip from '@mui/material/Tooltip';
  * SkillLogoBadge 컴포넌트
  *
  * 기술 로고(아이콘) 배지입니다. 로고에 마우스를 올리거나 터치하면 툴팁으로 기술 이름 · 숙련도를 알려줍니다.
- * 회전 · 글로우 효과는 부모 카드(SkillNodeCard)가 hover · focus · touch 될 때
+ * 회전 · 글로우 효과는 부모 카드(SkillCard)가 hover · focus · touch 될 때
  * 클래스 선택자(.skill-logo__icon)로 적용합니다.
  *
  * Props:
