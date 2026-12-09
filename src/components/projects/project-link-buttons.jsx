@@ -35,11 +35,12 @@ const pressableSx = {
  * @param {object} project - 프로젝트 데이터 [Required]
  * @param {boolean} isCompact - 작은 버튼 사용 여부 [Optional, 기본값: false]
  * @param {boolean} hasDetailButton - View Details 버튼 표시 여부 [Optional, 기본값: true]
+ * @param {boolean} hasContribution - 기여도 표시 여부 (상세 페이지는 정보 목록에 따로 표시) [Optional, 기본값: true]
  *
  * Example usage:
  * <ProjectLinkButtons project={ project } isCompact />
  */
-function ProjectLinkButtons({ project, isCompact = false, hasDetailButton = true }) {
+function ProjectLinkButtons({ project, isCompact = false, hasDetailButton = true, hasContribution = true }) {
   const size = isCompact ? 'small' : 'medium';
 
   return (
@@ -72,7 +73,7 @@ function ProjectLinkButtons({ project, isCompact = false, hasDetailButton = true
         </InteractiveButton>
       )}
 
-      {project.contribution != null && (
+      {hasContribution && project.contribution != null && (
         <Box
           component="span"
           sx={{

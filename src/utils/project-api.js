@@ -9,6 +9,14 @@ import { supabase } from '../lib/supabase.js';
 const PROJECT_COLUMNS = 'id, title, description, tech_stack, detail_url, thumbnail_url, cover_image_url, cover_emoji, github_url, contribution, sort_order';
 
 /**
+ * 상세 페이지에서만 쓰는 컬럼 (목록에는 불필요해 따로 가져옴)
+ * - period: 개발 기간 / role: 맡은 역할
+ * - problem → solution: 해결하려던 문제와 해결 방법
+ * - features: 주요 기능 목록 / learnings: 고민한 점 · 배운 점 목록
+ */
+const PROJECT_DETAIL_COLUMNS = `${PROJECT_COLUMNS}, period, role, problem, solution, features, learnings`;
+
+/**
  * 게시된(is_published) 프로젝트를 표시 순서대로 가져옵니다.
  * (비공개 프로젝트는 RLS 정책으로 조회되지 않음)
  * @returns {Promise<Array>}
@@ -31,7 +39,7 @@ export async function fetchProjects() {
 export async function fetchProject(id) {
   const { data, error } = await supabase
     .from('projects')
-    .select(PROJECT_COLUMNS)
+    .select(PROJECT_DETAIL_COLUMNS)
     .eq('id', id)
     .maybeSingle();
   if (error) throw error;

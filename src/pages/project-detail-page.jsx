@@ -8,6 +8,8 @@ import CircularProgress from '@mui/material/CircularProgress';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
 import ProjectLinkButtons from '../components/projects/project-link-buttons.jsx';
+import ProjectMetaList from '../components/projects/project-meta-list.jsx';
+import ProjectStory from '../components/projects/project-story.jsx';
 import ProjectThumbnail from '../components/projects/project-thumbnail.jsx';
 import TechStackBadges from '../components/projects/tech-stack-badges.jsx';
 import { fetchProject } from '../utils/project-api.js';
@@ -16,6 +18,7 @@ import { fetchProject } from '../utils/project-api.js';
  * ProjectDetailPage 컴포넌트
  *
  * /projects/:id 경로에서 프로젝트 한 건의 상세 정보를 보여줍니다.
+ * 순서: 썸네일 → 제목 · 설명 → 기간 · 역할 · 기여도 → 링크 버튼 → 문제와 해결 → 주요 기능 → 고민한 점 · 배운 점 → 기술 스택
  *
  * Props: 없음
  *
@@ -101,14 +104,29 @@ function ProjectDetailPage() {
             {project.description}
           </Box>
 
-          <Box>
-            <Box component="h2" sx={{ m: 0, mb: 1, color: 'var(--color-text-primary)', fontSize: '1rem', fontWeight: 700 }}>
+          <ProjectMetaList period={ project.period } role={ project.role } contribution={ project.contribution } />
+
+          <ProjectLinkButtons project={ project } hasDetailButton={ false } hasContribution={ false } />
+
+          <Box sx={{ mt: { xs: 1.5, md: 2 } }}>
+            <ProjectStory
+              problem={ project.problem }
+              solution={ project.solution }
+              features={ project.features }
+              learnings={ project.learnings }
+            />
+          </Box>
+
+          <Box component="section" aria-labelledby="project-tech-title" sx={{ mt: { xs: 1, md: 1.5 } }}>
+            <Box
+              component="h2"
+              id="project-tech-title"
+              sx={{ m: 0, mb: 1.5, color: 'var(--color-text-primary)', fontSize: { xs: '1.1rem', md: '1.25rem' }, fontWeight: 700 }}
+            >
               기술 스택
             </Box>
             <TechStackBadges items={ project.tech_stack } />
           </Box>
-
-          <ProjectLinkButtons project={ project } hasDetailButton={ false } />
         </Box>
       </Card>
     </Box>
