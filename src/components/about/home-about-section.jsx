@@ -1,11 +1,12 @@
 import { Link as RouterLink } from 'react-router-dom';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Typography from '@mui/material/Typography';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 
+import InteractiveButton from '../ui/interactive-button.jsx';
+import SectionHeader from '../ui/section-header.jsx';
 import { aboutMeData } from '../../utils/about-me-data.js';
 
 /**
@@ -29,6 +30,7 @@ function HomeAboutSection({ label }) {
     <Card
       component="section"
       id="about"
+      aria-labelledby="about-title"
       elevation={ 0 }
       sx={{
         position: 'relative',
@@ -48,35 +50,7 @@ function HomeAboutSection({ label }) {
       }}
     >
       <CardContent sx={{ p: { xs: 3, md: 4 }, pl: { xs: 4, md: 5 } }}>
-        <Box
-          component="span"
-          sx={{
-            display: 'inline-block',
-            mb: 1.5,
-            px: 1.25,
-            py: 0.25,
-            borderRadius: 10,
-            bgcolor: 'var(--color-primary-light)',
-            color: 'var(--color-text-primary)',
-            fontSize: '0.75rem',
-            fontWeight: 700,
-            letterSpacing: '0.08em',
-          }}
-        >
-          {label}
-        </Box>
-        <Typography
-          component="h2"
-          sx={{
-            mb: 2.5,
-            color: 'var(--color-text-primary)',
-            fontWeight: 700,
-            fontSize: { xs: '1.375rem', md: '1.75rem' },
-            lineHeight: 1.2,
-          }}
-        >
-          About Me
-        </Typography>
+        <SectionHeader label={ label } title="About Me" titleId="about-title" />
 
         <Box
           sx={{
@@ -110,20 +84,9 @@ function HomeAboutSection({ label }) {
           ))}
         </Box>
 
-        <Button
-          component={ RouterLink }
-          to="/about"
-          variant="outlined"
-          endIcon={ <ArrowForwardIcon /> }
-          sx={{
-            fontWeight: 700,
-            color: 'var(--color-secondary)',
-            borderColor: 'var(--color-secondary)',
-            '&:hover': { borderColor: 'var(--color-secondary)', bgcolor: 'var(--color-primary-light)' },
-          }}
-        >
+        <InteractiveButton tone="outline" component={ RouterLink } to="/about" endIcon={ <ArrowForwardIcon /> } sx={{ px: 3 }}>
           더 알아보기
-        </Button>
+        </InteractiveButton>
       </CardContent>
     </Card>
   );

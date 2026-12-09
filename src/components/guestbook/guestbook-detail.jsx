@@ -9,19 +9,16 @@ import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import FormatListBulletedIcon from '@mui/icons-material/FormatListBulleted';
 
 import GuestbookDeleteDialog from './guestbook-delete-dialog.jsx';
+import InteractiveButton from '../ui/interactive-button.jsx';
 import { fetchGuestbookEntry } from '../../utils/guestbook-api.js';
 import { formatDate } from '../../utils/format-date.js';
 
+/** 하단 이동 버튼 배치 (색 · 모양은 InteractiveButton 버튼 규칙을 따름) */
 const navButtonSx = {
   flex: 1,
   minHeight: 56,
   justifyContent: 'center',
-  color: 'var(--color-text-primary)',
-  borderColor: 'var(--color-ivory-line)',
-  bgcolor: 'var(--color-bg-primary)',
   fontSize: '1rem',
-  '&:hover': { borderColor: 'var(--color-navy)', bgcolor: 'var(--color-bg-primary)' },
-  '&.Mui-disabled': { borderColor: 'var(--color-ivory-line)' },
 };
 
 /**
@@ -143,8 +140,8 @@ function GuestbookDetail({ entryId, onNavigate, onBack, onDeleted }) {
       )}
 
       <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 1.5, mt: 3 }}>
-        <Button
-          variant="outlined"
+        <InteractiveButton
+          tone="outline"
           size="large"
           startIcon={ <ChevronLeftIcon /> }
           disabled={ !result?.prev }
@@ -152,27 +149,18 @@ function GuestbookDetail({ entryId, onNavigate, onBack, onDeleted }) {
           sx={ navButtonSx }
         >
           이전 글
-        </Button>
-        <Button
-          variant="contained"
+        </InteractiveButton>
+        <InteractiveButton
+          tone="navy"
           size="large"
-          disableElevation
           startIcon={ <FormatListBulletedIcon /> }
           onClick={ onBack }
-          sx={{
-            flex: 1,
-            minHeight: 56,
-            fontSize: '1rem',
-            fontWeight: 700,
-            bgcolor: 'var(--color-navy)',
-            color: 'var(--color-on-navy)',
-            '&:hover': { bgcolor: 'var(--color-navy)', opacity: 0.9 },
-          }}
+          sx={ navButtonSx }
         >
           목록으로
-        </Button>
-        <Button
-          variant="outlined"
+        </InteractiveButton>
+        <InteractiveButton
+          tone="outline"
           size="large"
           endIcon={ <ChevronRightIcon /> }
           disabled={ !result?.next }
@@ -180,7 +168,7 @@ function GuestbookDetail({ entryId, onNavigate, onBack, onDeleted }) {
           sx={ navButtonSx }
         >
           다음 글
-        </Button>
+        </InteractiveButton>
       </Box>
     </Box>
   );

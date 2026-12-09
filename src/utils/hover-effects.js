@@ -51,12 +51,26 @@ const BUTTON_SHADOWS = {
   outline: '0 8px 16px -6px rgba(0, 0, 0, 0.2)',
 };
 
+/**
+ * 버튼 색조별 기본 색상 (버튼 규칙)
+ * - solid · navy: 주요 행동 (contained)
+ * - outline: 보조 행동 (outlined, 초록 테두리)
+ */
+const BUTTON_COLORS = {
+  solid: { color: 'var(--color-on-primary)', bgcolor: 'var(--color-button-primary)' },
+  navy: { color: 'var(--color-on-navy)', bgcolor: 'var(--color-navy)' },
+  outline: { color: 'var(--color-secondary)', borderColor: 'var(--color-secondary)' },
+};
+
+/** 버튼 공통 모양: 알약형 */
+export const BUTTON_RADIUS = '999px';
+
 /** 3D: 아래쪽이 앞으로 기울며 떠오름 / 누르면 반대로 눌림 */
 const BUTTON_LIFTED = 'perspective(600px) rotateX(12deg) translateY(-3px)';
 const BUTTON_PRESSED = 'perspective(600px) rotateX(-6deg) translateY(1px) scale(0.97)';
 
 /**
- * 버튼 이펙트 sx: 3D 변형 + 그라데이션 흐름 + 리플
+ * 버튼 이펙트 sx: 알약형 모양 + 색조별 색상 + 3D 변형 + 그라데이션 흐름 + 리플 + 아이콘 이동
  * (리플은 MUI 기본 TouchRipple 을 사용하고 색 · 진하기만 조정)
  *
  * @param {'solid'|'navy'|'outline'} tone - 버튼 색조 [기본값: 'solid']
@@ -64,6 +78,11 @@ const BUTTON_PRESSED = 'perspective(600px) rotateX(-6deg) translateY(1px) scale(
  */
 export const buttonFxSx = (tone = 'solid') => [
   {
+    ...BUTTON_COLORS[tone],
+    borderRadius: BUTTON_RADIUS,
+    fontWeight: 700,
+    '&:hover': { ...BUTTON_COLORS[tone], bgcolor: BUTTON_COLORS[tone].bgcolor ?? 'transparent' },
+    '& .MuiButton-endIcon': { transition: `transform 0.3s ${SPRING_EASING}` },
     backgroundImage: BUTTON_GRADIENTS[tone],
     backgroundSize: '250% 100%',
     backgroundPosition: '0% 50%',
@@ -75,9 +94,19 @@ export const buttonFxSx = (tone = 'solid') => [
   },
   interactiveSx({
     '': { transform: BUTTON_LIFTED, boxShadow: BUTTON_SHADOWS[tone], backgroundPosition: '100% 50%' },
+    ' .MuiButton-endIcon': { transform: 'translateX(4px)' },
   }, '&.Mui-focusVisible'),
   {
     '&:active': { transform: BUTTON_PRESSED, boxShadow: 'none', transitionDuration: '0.1s' },
+    /* 비활성: 그라데이션 · 효과 없이 흐린 회색 */
+    '&.Mui-disabled': {
+      backgroundImage: 'none',
+      bgcolor: tone === 'outline' ? 'transparent' : 'var(--color-bg-secondary)',
+      color: 'var(--color-text-muted)',
+      borderColor: 'var(--color-border)',
+      boxShadow: 'none',
+      transform: 'none',
+    },
     [REDUCED_MOTION_MEDIA]: { '&&': { transform: 'none' } },
   },
 ];

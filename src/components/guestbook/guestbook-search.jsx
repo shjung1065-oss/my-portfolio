@@ -5,6 +5,8 @@ import InputAdornment from '@mui/material/InputAdornment';
 import TextField from '@mui/material/TextField';
 import SearchIcon from '@mui/icons-material/Search';
 
+import InteractiveButton from '../ui/interactive-button.jsx';
+
 /**
  * GuestbookSearch 컴포넌트
  *
@@ -50,18 +52,9 @@ function GuestbookSearch({ initialKeyword = '', onSearch }) {
         }}
         sx={{ '& .MuiOutlinedInput-root': { bgcolor: 'var(--color-bg-primary)' } }}
       />
-      <Button
-        type="submit"
-        variant="outlined"
-        sx={{
-          flexShrink: 0,
-          color: 'var(--color-navy)',
-          borderColor: 'var(--color-navy)',
-          '&:hover': { borderColor: 'var(--color-navy)' },
-        }}
-      >
+      <InteractiveButton tone="outline" type="submit" sx={{ flexShrink: 0, px: 2.5 }}>
         검색
-      </Button>
+      </InteractiveButton>
       {initialKeyword && (
         <Button onClick={ handleReset } sx={{ flexShrink: 0, color: 'var(--color-text-secondary)' }}>
           전체

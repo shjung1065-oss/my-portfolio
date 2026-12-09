@@ -5,20 +5,21 @@ import GitHubIcon from '@mui/icons-material/GitHub';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 
 import InteractiveButton from '../ui/interactive-button.jsx';
+import { BUTTON_RADIUS } from '../../utils/hover-effects.js';
 
-/** 카드 클릭 영역보다 위에 놓이는 버튼 공통 스타일 */
+/** 카드 클릭 영역보다 위에 놓이는 버튼 공통 배치 (색 · 모양은 InteractiveButton 의 tone 이 정함) */
 const linkButtonSx = {
   position: 'relative',
   zIndex: 1,
-  borderRadius: 2,
   textTransform: 'none',
-  fontWeight: 700,
   whiteSpace: 'nowrap',
 };
 
-/** 클릭 시 살짝 눌리는 버튼 애니메이션 (View Details 텍스트 버튼용) */
+/** 클릭 시 살짝 눌리는 텍스트 링크 버튼 (View Details) */
 const pressableSx = {
   ...linkButtonSx,
+  borderRadius: BUTTON_RADIUS,
+  fontWeight: 700,
   transition: 'transform 0.12s ease, background-color 0.2s ease',
   '&:active': { transform: 'scale(0.95)' },
 };
@@ -28,7 +29,7 @@ const pressableSx = {
  *
  * Live Demo(새 창) · GitHub · 기여도 표시 · View Details 버튼 묶음입니다.
  * 카드 전체 클릭 영역보다 위(z-index)에 있어 버튼을 누르면 버튼 동작만 실행됩니다.
- * Live Demo · GitHub 는 3D 변형 · 그라데이션 · 리플 효과가 있는 InteractiveButton 입니다.
+ * 버튼 규칙: Live Demo = 주요(solid), GitHub = 보조(outline), View Details = 텍스트 링크. 모두 알약형입니다.
  *
  * Props:
  * @param {object} project - 프로젝트 데이터 [Required]
@@ -45,20 +46,13 @@ function ProjectLinkButtons({ project, isCompact = false, hasDetailButton = true
     <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
       <InteractiveButton
         tone="solid"
-        variant="contained"
-        disableElevation
         size={ size }
         href={ project.detail_url }
         target="_blank"
         rel="noopener noreferrer"
         endIcon={ <OpenInNewIcon fontSize="small" /> }
         aria-label={ `${project.title} Live Demo (새 창)` }
-        sx={{
-          ...linkButtonSx,
-          bgcolor: 'var(--color-button-primary)',
-          color: 'var(--color-on-primary)',
-          '&:hover': { bgcolor: 'var(--color-button-primary)' },
-        }}
+        sx={ linkButtonSx }
       >
         Live Demo
       </InteractiveButton>
@@ -66,19 +60,13 @@ function ProjectLinkButtons({ project, isCompact = false, hasDetailButton = true
       {project.github_url && (
         <InteractiveButton
           tone="outline"
-          variant="outlined"
           size={ size }
           href={ project.github_url }
           target="_blank"
           rel="noopener noreferrer"
           startIcon={ <GitHubIcon fontSize="small" /> }
           aria-label={ `${project.title} GitHub 저장소 (새 창)` }
-          sx={{
-            ...linkButtonSx,
-            color: 'var(--color-text-primary)',
-            borderColor: 'var(--color-border)',
-            '&:hover': { borderColor: 'var(--color-primary)', bgcolor: 'transparent' },
-          }}
+          sx={ linkButtonSx }
         >
           GitHub
         </InteractiveButton>
@@ -92,7 +80,7 @@ function ProjectLinkButtons({ project, isCompact = false, hasDetailButton = true
             alignItems: 'center',
             gap: 0.5,
             px: isCompact ? 1.25 : 1.5,
-            borderRadius: 2,
+            borderRadius: BUTTON_RADIUS,
             bgcolor: 'var(--color-bg-secondary)',
             border: '1px dashed var(--color-border)',
             color: 'var(--color-text-secondary)',

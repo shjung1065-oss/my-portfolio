@@ -1,9 +1,9 @@
 import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
 
 import GuestbookLinkButton from '../common/guestbook-link-button.jsx';
 import SnsLinks from '../common/sns-links.jsx';
 import GuestbookBoard from '../guestbook/guestbook-board.jsx';
+import SectionHeader from '../ui/section-header.jsx';
 
 /**
  * ContactSection 컴포넌트
@@ -21,6 +21,7 @@ function ContactSection({ label }) {
     <Box
       component="section"
       id="contact"
+      aria-labelledby="contact-title"
       sx={{
         scrollMarginTop: 80,
         bgcolor: 'var(--color-ivory)',
@@ -30,45 +31,22 @@ function ContactSection({ label }) {
         py: { xs: 4, md: 6 },
       }}
     >
-      <Box component="header" sx={{ mb: { xs: 4, md: 5 } }}>
-        <Box
-          component="span"
-          sx={{
-            display: 'inline-block',
-            mb: 1.5,
-            px: 1.25,
-            py: 0.25,
-            borderRadius: 10,
-            bgcolor: 'var(--color-navy)',
-            color: 'var(--color-on-navy)',
-            fontSize: '0.75rem',
-            fontWeight: 700,
-            letterSpacing: '0.08em',
-          }}
-        >
-          {label}
-        </Box>
-        <Typography
-          component="h2"
-          sx={{
-            mb: 1.5,
-            color: 'var(--color-text-primary)',
-            fontWeight: 700,
-            fontSize: { xs: '1.375rem', md: '1.75rem' },
-            lineHeight: 1.2,
-          }}
-        >
-          Contact
-        </Typography>
-        <Typography sx={{ color: 'var(--color-text-secondary)', fontSize: { xs: '1rem', md: '1.1rem' }, lineHeight: 1.6 }}>
-          궁금한 점이나 함께하고 싶은 일이 있다면 편하게 연락 주세요.
-          <br />
-          짧은 인사도 방명록에 남겨 주시면 반갑게 읽을게요.
-        </Typography>
-      </Box>
+      <SectionHeader
+        label={ label }
+        title="Contact"
+        titleId="contact-title"
+        description={ (
+          <>
+            궁금한 점이나 함께하고 싶은 일이 있다면 편하게 연락 주세요.
+            <br />
+            짧은 인사도 방명록에 남겨 주시면 반갑게 읽을게요.
+          </>
+        ) }
+      />
 
       <Box
         sx={{
+          mt: { xs: 4, md: 5 },
           mb: { xs: 4, md: 5 },
           pb: { xs: 4, md: 5 },
           borderBottom: '1px solid var(--color-ivory-line)',

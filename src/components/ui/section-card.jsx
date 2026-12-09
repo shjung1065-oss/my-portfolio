@@ -1,7 +1,7 @@
-import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
-import Typography from '@mui/material/Typography';
+
+import SectionHeader from './section-header.jsx';
 
 /**
  * SectionCard 컴포넌트
@@ -23,6 +23,7 @@ function SectionCard({ id, label, title, description, isHero = false }) {
     <Card
       component="section"
       id={ id }
+      aria-labelledby={ id ? `${id}-title` : undefined }
       elevation={ 0 }
       sx={{
         position: 'relative',
@@ -41,45 +42,21 @@ function SectionCard({ id, label, title, description, isHero = false }) {
         },
       }}
     >
-      <CardContent sx={{ p: { xs: 3, md: isHero ? 6 : 4 }, pl: { xs: 4, md: isHero ? 7 : 5 } }}>
-        <Box
-          component="span"
-          sx={{
-            display: 'inline-block',
-            mb: 1.5,
-            px: 1.25,
-            py: 0.25,
-            borderRadius: 10,
-            bgcolor: 'var(--color-primary-light)',
-            color: 'var(--color-text-primary)',
-            fontSize: '0.75rem',
-            fontWeight: 700,
-            letterSpacing: '0.08em',
-          }}
-        >
-          {label}
-        </Box>
-        <Typography
-          component="h2"
-          sx={{
-            mb: 1.5,
-            color: 'var(--color-text-primary)',
-            fontWeight: 700,
-            fontSize: isHero ? { xs: '2rem', md: '3rem' } : { xs: '1.375rem', md: '1.75rem' },
-            lineHeight: 1.2,
-          }}
-        >
-          {title}
-        </Typography>
-        <Typography
-          sx={{
-            color: 'var(--color-text-secondary)',
-            fontSize: { xs: '1rem', md: '1.1rem' },
-            lineHeight: 1.6,
-          }}
-        >
-          {description}
-        </Typography>
+      <CardContent
+        sx={{
+          p: { xs: 3, md: isHero ? 6 : 4 },
+          pl: { xs: 4, md: isHero ? 7 : 5 },
+          /* 카드 안에서는 머리글이 마지막 요소이므로 아래 여백 제거 */
+          '& > header': { mb: 0 },
+        }}
+      >
+        <SectionHeader
+          label={ label }
+          title={ title }
+          titleId={ id ? `${id}-title` : undefined }
+          description={ description }
+          isLarge={ isHero }
+        />
       </CardContent>
     </Card>
   );

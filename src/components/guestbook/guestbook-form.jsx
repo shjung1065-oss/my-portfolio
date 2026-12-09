@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 
+import InteractiveButton from '../ui/interactive-button.jsx';
 import { createGuestbookEntry } from '../../utils/guestbook-api.js';
 
 const EMPTY_FORM = { name: '', phone: '', email: '', affiliation: '', title: '', message: '', password: '' };
@@ -171,23 +171,14 @@ function GuestbookForm({ onCreated }) {
 
       {feedback && <Alert severity={ feedback.severity }>{feedback.text}</Alert>}
 
-      <Button
+      <InteractiveButton
+        tone="navy"
         type="submit"
-        variant="contained"
-        disableElevation
         disabled={ !canSubmit }
-        sx={{
-          alignSelf: { xs: 'stretch', sm: 'flex-end' },
-          px: 4,
-          py: 1.25,
-          bgcolor: 'var(--color-navy)',
-          color: 'var(--color-on-navy)',
-          fontWeight: 700,
-          '&:hover': { bgcolor: 'var(--color-navy)', opacity: 0.9 },
-        }}
+        sx={{ alignSelf: { xs: 'stretch', sm: 'flex-end' }, px: 4, py: 1.25 }}
       >
         {isSubmitting ? '등록 중…' : '방명록 남기기'}
-      </Button>
+      </InteractiveButton>
     </Box>
   );
 }

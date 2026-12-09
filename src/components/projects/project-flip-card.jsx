@@ -161,16 +161,7 @@ function ProjectFlipCard({ project }) {
               tone="navy"
               component={ RouterLink }
               to={ `/projects/${project.id}` }
-              variant="contained"
-              disableElevation
               endIcon={ <ArrowForwardIcon /> }
-              sx={{
-                borderRadius: 2,
-                fontWeight: 800,
-                bgcolor: 'var(--color-navy)',
-                color: 'var(--color-on-navy)',
-                '&:hover': { bgcolor: 'var(--color-navy)' },
-              }}
             >
               자세히 보기
             </InteractiveButton>
