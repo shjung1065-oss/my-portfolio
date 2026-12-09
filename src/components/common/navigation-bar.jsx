@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { Link as RouterLink, useLocation } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 
@@ -10,13 +10,31 @@ import SnsLinks from './sns-links.jsx';
 import ThemeToggleButton from './theme-toggle-button.jsx';
 import useActiveSection from '../../hooks/use-active-section.js';
 import useScrollDirection from '../../hooks/use-scroll-direction.js';
-import { smoothScrollToSection } from '../../utils/scroll-to-id.js';
-import { HEADER_HEIGHT, NAV_ITEMS, NAV_NAVY, SECTION_ITEMS, SECTION_NAV_HEIGHT } from '../../utils/nav-items.js';
+import { getHeaderOffset, smoothScrollToSection } from '../../utils/scroll-to-id.js';
+import { HEADER_HEIGHT, isNavItemActive, NAV_ITEMS, NAV_NAVY, SECTION_ITEMS } from '../../utils/nav-items.js';
 
 const SECTION_IDS = SECTION_ITEMS.map((item) => item.id);
+const HOME_ITEM = NAV_ITEMS.find((item) => item.to === '/');
 
-/** 섹션 제목이 헤더에 가려지지 않도록 남길 여유 공간(px) */
-const SCROLL_GAP = 16;
+/** 데스크톱 상단 메뉴 링크 (활성: 흰 글자 + 연두 밑줄) */
+const navLinkSx = {
+  display: 'block',
+  px: 1.5,
+  py: 1,
+  color: 'rgba(255, 255, 255, 0.75)',
+  fontSize: '1rem',
+  fontWeight: 500,
+  textDecoration: 'none',
+  whiteSpace: 'nowrap',
+  borderBottom: '3px solid transparent',
+  transition: 'color 0.2s ease, border-color 0.2s ease',
+  '&:hover': { color: '#FFFFFF' },
+  '&.active': {
+    color: '#FFFFFF',
+    fontWeight: 700,
+    borderBottomColor: 'var(--color-primary)',
+  },
+};
 
 /**
  * NavigationBar 컴포넌트
@@ -26,7 +44,9 @@ const SCROLL_GAP = 16;
  *
  * 스크롤 반응형 동작:
  * - 아래로 스크롤하면 헤더가 위로 숨고(transform), 위로 스크롤하면 다시 나타납니다.
- * - 홈 화면에서는 섹션 바로가기 줄이 붙고, 현재 섹션을 Intersection Observer 로 표시합니다.
+ * - 홈 화면에서는 섹션 바로가기 줄(번호 02 ~ 05)이 붙고, 현재 섹션을 Intersection Observer 로 표시합니다.
+ * - Contact 메뉴: 홈에서는 Contact 섹션으로 부드럽게 이동, 다른 페이지에서는 홈의 Contact 로 이동합니다.
+ * - Home 메뉴 · 로고: 홈에서 누르면 맨 위로 부드럽게 올라갑니다.
  * - 모바일(900px 미만)에서는 메뉴가 햄버거 버튼 + 오른쪽 사이드 메뉴로 바뀝니다.
  * - 다크모드 토글은 데스크톱에서는 SNS 아이콘 옆, 모바일에서는 햄버거 버튼 옆에 있습니다.
  *
@@ -45,14 +65,31 @@ function NavigationBar() {
   const toggleMenu = useCallback(() => setIsMenuOpen((prev) => !prev), []);
   const closeMenu = useCallback(() => setIsMenuOpen(false), []);
 
-  /** 섹션으로 부드럽게 이동. 헤더가 다시 나타날 때를 대비해 헤더 높이만큼 띄움 */
+  /** 섹션으로 부드럽게 이동. 헤더가 다시 나타날 때를 대비해 헤더 높이만큼 띄움 (--header-offset) */
   const handleSectionClick = useCallback((id) => {
-    const isSectionNavVisible = window.matchMedia('(min-width: 600px)').matches;
-    const offset = HEADER_HEIGHT + (isSectionNavVisible ? SECTION_NAV_HEIGHT : 0) + SCROLL_GAP;
-    if (smoothScrollToSection(id, offset)) {
+    if (smoothScrollToSection(id, getHeaderOffset())) {
       window.history.replaceState(null, '', `#${id}`);
     }
   }, []);
+
+  /**
+   * 상단 메뉴 클릭 처리 (홈에서만 페이지 이동 대신 스크롤)
+   * - 섹션 메뉴(Contact) → 해당 섹션으로
+   * - Home · 로고 → 맨 위로 (주소의 #해시도 지움)
+   * 홈이 아니면 기본 링크 이동을 그대로 둡니다.
+   */
+  const handleNavClick = useCallback((item) => (event) => {
+    if (!isHomePage) return;
+    if (item.sectionId) {
+      event.preventDefault();
+      handleSectionClick(item.sectionId);
+    } else if (item.to === '/') {
+      event.preventDefault();
+      const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: isReducedMotion ? 'auto' : 'smooth' });
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  }, [isHomePage, handleSectionClick]);
 
   return (
     <Box
@@ -83,8 +120,9 @@ function NavigationBar() {
         }}
       >
         <Box
-          component={ NavLink }
+          component={ RouterLink }
           to="/"
+          onClick={ handleNavClick(HOME_ITEM) }
           aria-label="정세희, 소통하는 프론트엔드 개발자 - 홈으로"
           sx={{
             display: 'flex',
@@ -110,35 +148,23 @@ function NavigationBar() {
 
         <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center' }}>
           <Box component="ul" sx={{ display: 'flex', gap: 1, listStyle: 'none', m: 0, p: 0 }}>
-            {NAV_ITEMS.map((item) => (
-              <Box component="li" key={ item.to }>
-                <Box
-                  component={ NavLink }
-                  to={ item.to }
-                  end={ item.to === '/' }
-                  sx={{
-                    display: 'block',
-                    px: 1.5,
-                    py: 1,
-                    color: 'rgba(255, 255, 255, 0.75)',
-                    fontSize: '1rem',
-                    fontWeight: 500,
-                    textDecoration: 'none',
-                    whiteSpace: 'nowrap',
-                    borderBottom: '3px solid transparent',
-                    transition: 'color 0.2s ease, border-color 0.2s ease',
-                    '&:hover': { color: '#FFFFFF' },
-                    '&.active': {
-                      color: '#FFFFFF',
-                      fontWeight: 700,
-                      borderBottomColor: 'var(--color-primary)',
-                    },
-                  }}
-                >
-                  {item.label}
+            {NAV_ITEMS.map((item) => {
+              const isActive = isNavItemActive(item, pathname, activeSectionId);
+              return (
+                <Box component="li" key={ item.to }>
+                  <Box
+                    component={ RouterLink }
+                    to={ item.to }
+                    onClick={ handleNavClick(item) }
+                    className={ isActive ? 'active' : undefined }
+                    aria-current={ isActive ? (item.sectionId ? 'location' : 'page') : undefined }
+                    sx={ navLinkSx }
+                  >
+                    {item.label}
+                  </Box>
                 </Box>
-              </Box>
-            ))}
+              );
+            })}
           </Box>
 
           <Box sx={{ display: 'flex', alignItems: 'center', pl: 1.5, ml: 0.5, borderLeft: '1px solid rgba(255, 255, 255, 0.2)' }}>
@@ -161,6 +187,7 @@ function NavigationBar() {
         isHomePage={ isHomePage }
         activeSectionId={ activeSectionId }
         onSectionClick={ handleSectionClick }
+        onNavClick={ handleNavClick }
       />
     </Box>
   );

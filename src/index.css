@@ -179,6 +179,26 @@ html, body {
   flex-direction: column;
 }
 
+/**
+ * 섹션 이동 시 헤더에 가려지지 않도록 남기는 위쪽 여백
+ * - 모바일: 메뉴 줄 64 + 여유 16
+ * - 600px 이상: 메뉴 줄 64 + 섹션 바로가기 줄 44 + 여유 16
+ * 메뉴 클릭(JS) · 해시 주소(/#contact) · scrollIntoView 모두 이 값을 사용합니다.
+ */
+:root {
+  --header-offset: 80px;
+}
+
+@media (min-width: 600px) {
+  :root {
+    --header-offset: 124px;
+  }
+}
+
+main [id] {
+  scroll-margin-top: var(--header-offset);
+}
+
 /* 포커스 링 (접근성) */
 :focus-visible {
   outline: 2px solid var(--color-accent);

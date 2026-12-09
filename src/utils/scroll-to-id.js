@@ -29,6 +29,17 @@ export const smoothScrollToSection = (id, offset = 72) => {
   return true;
 };
 
+/**
+ * 섹션 이동 시 위쪽에 남길 여백(px)을 index.css 의 --header-offset 에서 읽습니다.
+ * (CSS scroll-margin-top 과 같은 값을 써서 어떤 방식으로 이동해도 위치가 같도록 함)
+ *
+ * @returns {number}
+ */
+export const getHeaderOffset = () => {
+  const value = getComputedStyle(document.documentElement).getPropertyValue('--header-offset');
+  return Number.parseFloat(value) || 80;
+};
+
 export const scrollToId = (id) => (event) => {
   const target = document.getElementById(id);
   if (!target) return;

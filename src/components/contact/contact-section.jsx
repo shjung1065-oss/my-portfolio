@@ -26,7 +26,6 @@ function ContactSection({ label }) {
       id="contact"
       aria-labelledby="contact-title"
       sx={{
-        scrollMarginTop: 80,
         bgcolor: 'var(--color-ivory)',
         border: '1px solid var(--color-ivory-line)',
         borderRadius: 3,
