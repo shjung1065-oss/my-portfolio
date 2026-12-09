@@ -1,13 +1,16 @@
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 
+import EmailContactButton from './email-contact-button.jsx';
 import GuestbookLinkButton from './guestbook-link-button.jsx';
 import SnsLinks from './sns-links.jsx';
+import { CONTACT_EMAIL } from '../../utils/contact-info.js';
 
 /**
  * SiteFooter 컴포넌트
  *
- * 모든 페이지 하단에 고정으로 붙는 푸터입니다. 방명록 문의 버튼과 SNS 아이콘을 한 줄로 배치합니다.
+ * 모든 페이지 하단에 고정으로 붙는 푸터입니다. 이메일 · 방명록 문의 버튼과 SNS 아이콘을 한 줄로 배치합니다.
+ * (이메일 버튼은 contact-info.js 의 CONTACT_EMAIL 이 있을 때만 보입니다.)
  *
  * Props: 없음
  *
@@ -41,11 +44,12 @@ function SiteFooter() {
             문의
           </Box>
           <Box sx={{ color: 'var(--color-text-muted)', fontSize: '0.85rem' }}>
-            방명록에 남겨 주시면 확인 후 연락드려요.
+            {CONTACT_EMAIL ? '이메일이나 방명록으로 편하게 연락 주세요.' : '방명록에 남겨 주시면 확인 후 연락드려요.'}
           </Box>
         </Box>
 
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 1.5 }}>
+          <EmailContactButton size="small" isCompact />
           <GuestbookLinkButton size="small" />
           <Box sx={{ width: '1px', height: 20, bgcolor: 'var(--color-ivory-line)' }} />
           <SnsLinks color="var(--color-text-secondary)" />
